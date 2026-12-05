@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>STRADA CUSTOMS | Bodykits • Wrapping • PPF</title>
-  <meta name="description" content="Strada Customs Vlaardingen: Paint Protection Film (PPF), Car Wrapping, Custom Bodykits, Chrome Delete en Ramen Blinderen. In de studio én op locatie." />
+  <meta name="description" content="Strada Customs Vlaardingen: Paint Protection Film (PPF), Car Wrapping, Chrome Delete en Custom Bodykits. In de studio én op locatie." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
     /* Stock foto achtergrond voor de homepage */
     .home-bg-photo {
       background-image:
-        linear-gradient(180deg, rgba(6, 6, 8, 0.72) 0%, rgba(6, 6, 8, 0.58) 45%, rgba(6, 6, 8, 0.96) 100%),
+        linear-gradient(180deg, rgba(6, 6, 8, 0.74) 0%, rgba(6, 6, 8, 0.62) 45%, rgba(6, 6, 8, 0.96) 100%),
         radial-gradient(circle at 50% 35%, rgba(223, 216, 204, 0.08), transparent 60%),
         url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=2000&q=85');
       background-size: cover;
@@ -65,7 +65,11 @@
       box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.9);
     }
 
-    /* Vloeiende bewegende tekst en elementen bij laden & scrollen */
+    /* Laat origineel donker logo naadloos overvloeien in donkere achtergrond */
+    .brand-img-blend {
+      mix-blend-mode: lighten;
+    }
+
     @keyframes heroGlide {
       0% {
         opacity: 0;
@@ -100,7 +104,7 @@
     }
 
     .nav-blur {
-      background: rgba(6, 6, 8, 0.78);
+      background: rgba(6, 6, 8, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
     }
@@ -117,16 +121,16 @@
   <header class="fixed top-[2px] left-0 right-0 z-40 nav-blur border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
 
-      <!-- LOGO IN HEADER -->
+      <!-- LOGO IN HEADER (PAS src AAN NAAR JOUW BESTANDSNAAM IN GITHUB) -->
       <a href="#" class="flex items-center gap-3 group" aria-label="Strada Customs Home">
-        <svg class="h-10 w-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 265 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16 12H54L48 20H22L20 26H46L40 44H6L12 36H35L37 32H11L16 12Z" stroke="#DFD8CC" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M20 16H48L44 21H24L23 25H49L43 40H12L16 35H38L41 30H15L20 16Z" stroke="#8E929B" stroke-width="1" stroke-linejoin="round"/>
-          <path d="M82 12H64L58 44H84L90 35H68L72 20H88L82 12Z" stroke="#DFD8CC" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M79 16H67L62 40H81L85 35H66L70 20H83L79 16Z" stroke="#8E929B" stroke-width="1" stroke-linejoin="round"/>
-          <text x="102" y="29" fill="#DFD8CC" font-family="Cinzel, serif" font-size="15" font-weight="600" letter-spacing="2.5">STRADA</text>
-          <text x="102" y="45" fill="#FFFFFF" font-family="Cinzel, serif" font-size="15" font-weight="600" letter-spacing="2.5">CUSTOMS</text>
-        </svg>
+        <img
+          src="logo.jpg"
+          alt="Strada Customs Logo"
+          class="h-12 w-auto object-contain brand-img-blend transition-transform duration-300 group-hover:scale-105"
+        />
+        <span class="font-serifbrand text-sm sm:text-base tracking-[0.2em] text-platinum hidden sm:inline">
+          STRADA CUSTOMS
+        </span>
       </a>
 
       <!-- DESKTOP LINKS -->
@@ -160,16 +164,13 @@
   <section class="relative min-h-[92vh] flex items-center pt-28 pb-20 home-bg-photo border-b border-white/10">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
 
-      <!-- GROOT EMBLEEM LOGO -->
-      <div class="hero-motion hero-delay-1 mx-auto max-w-[340px] sm:max-w-[400px] mb-6">
-        <svg class="w-full h-auto drop-shadow-[0_12px_30px_rgba(0,0,0,0.85)]" viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SC Strada Customs Bodykits Wrapping PPF">
-          <path d="M82 18H158L146 35H94L90 46H142L130 82H62L74 65H120L124 57H72L82 18Z" stroke="#DFD8CC" stroke-width="3.2" stroke-linejoin="round"/>
-          <path d="M90 26H146L138 37H98L96 45H148L136 74H74L82 64H126L132 52H82L90 26Z" stroke="#9CA3AF" stroke-width="1.3" stroke-linejoin="round"/>
-          <path d="M216 18H180L168 82H220L232 64H188L196 35H228L216 18Z" stroke="#DFD8CC" stroke-width="3.2" stroke-linejoin="round"/>
-          <path d="M210 26H186L176 74H214L222 63H184L192 35H218L210 26Z" stroke="#9CA3AF" stroke-width="1.3" stroke-linejoin="round"/>
-          <text x="180" y="124" text-anchor="middle" fill="#DFD8CC" font-family="Cinzel, serif" font-size="25" font-weight="600" letter-spacing="5">STRADA CUSTOMS</text>
-          <text x="180" y="152" text-anchor="middle" fill="#D1D5DB" font-family="Manrope, sans-serif" font-size="11" font-weight="600" letter-spacing="4.6">BODYKITS &bull; WRAPPING &bull; PPF</text>
-        </svg>
+      <!-- GROOT LOGO IN HERO (PAS src AAN NAAR JOUW BESTANDSNAAM IN GITHUB) -->
+      <div class="hero-motion hero-delay-1 mx-auto max-w-[260px] sm:max-w-[320px] mb-6 rounded-2xl overflow-hidden bg-[#121214]/80 border border-white/10 p-3 shadow-2xl">
+        <img
+          src="logo.jpg"
+          alt="SC Strada Customs Bodykits Wrapping PPF"
+          class="w-full h-auto object-contain brand-img-blend mx-auto"
+        />
       </div>
 
       <h1 class="hero-motion hero-delay-2 font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
@@ -444,19 +445,16 @@
   <script>
     document.getElementById('yearNow').textContent = new Date().getFullYear();
 
-    // Mobiel menu
     const mobileBtn = document.getElementById('mobileBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
     mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
 
-    // Scroll progress
     const topProgress = document.getElementById('topProgress');
     window.addEventListener('scroll', () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       topProgress.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : '0%';
     }, { passive: true });
 
-    // Vloeiende tekstbeweging tijdens scrollen
     const motionObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry, index) => {
         if (entry.isIntersecting) {
@@ -470,7 +468,6 @@
 
     document.querySelectorAll('.motion-text').forEach(el => motionObserver.observe(el));
 
-    // Pakket tabs met soepele tekstwissel
     const packages = {
       'ppf-front': {
         sub: "POPULAIR VOOR NIEUWE AUTO'S",
@@ -536,7 +533,6 @@
       document.getElementById('dienst').value = packages[selectedPkg].val;
     });
 
-    // WhatsApp & verborgen e-mail
     const waNumber = '31643895601';
     function getMailAddress() {
       return ['may', 'automotivetr'].join('.') + '@' + ['gmail', 'com'].join('.');
