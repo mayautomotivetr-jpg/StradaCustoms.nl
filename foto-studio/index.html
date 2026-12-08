@@ -15,13 +15,15 @@
 <body>
 <header class="top"><a class="wordmark" href="https://stradacustoms.nl/">STRADA CUSTOMS<span>PRECISION AUTOMOTIVE STYLING</span></a><a class="back" href="https://stradacustoms.nl/">← Terug naar website</a></header>
 <main class="wrap">
-<div class="intro"><div><div class="eyebrow">Strada Customs / Configureer jouw auto</div><h1>Build your<br>own style.</h1></div><p>Kies eerst merk, model, bouwjaar en uitvoering. We zoeken daarna een passende foto van dat automodel. Vervolgens stel je de wrapkleur en styling samen.</p></div>
+<div class="intro"><div><div class="eyebrow">Strada Customs / Configureer jouw auto</div><h1>Build your<br>own style.</h1></div><p>Bekijk de Audi RS6 Avant C8 in een interactieve 3D-preview. Draai de auto en zoom in met de Sketchfab-viewer. Dit is de eerste gratis modeltest voor Strada Customs.</p></div>
 <div class="studio">
 <section class="stage">
-<div class="stage-head"><span>01 / Foto preview</span><span class="status">● FOTO WEERGAVE</span></div>
-<div class="viewport photo-viewport" id="photoViewport"><img class="car-photo" id="carPhoto" alt="Foto van het gekozen automodel" loading="eager" hidden><div class="car-color-overlay" id="carColorOverlay" aria-hidden="true" hidden></div><div class="photo-caption" id="photoCaption">KIES EERST JOUW MERK EN MODEL</div></div>
-<div class="stage-foot"><span>FOTOPREVIEW · GEEN 3D-MODEL</span><span id="photoStatus">WACHT OP AUTOKEuze</span></div>
-<div class="photo-credit" id="photoCredit">Na het kiezen van een model zoeken we een passende voorbeeldfoto.</div>
+<div class="stage-head"><span>01 / 3D preview</span><span class="status">● FOTO WEERGAVE</span></div>
+<div class="viewport" style="height:clamp(340px,48vw,620px);background:#101318">
+<iframe title="Audi RS6 Avant C8 3D-model van Sketchfab" src="https://sketchfab.com/models/3d9072a19a3a4c1189bccb49d314e8ce/embed?autostart=1&preload=1&ui_theme=dark" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy" style="width:100%;height:100%;border:0"></iframe>
+</div>
+<div class="stage-foot"><span>INTERACTIEVE 3D-PREVIEW · SKETCHFAB</span><span>360° DRAAIEN / ZOOMEN</span></div>
+<div class="photo-credit">3D-model: <a href="https://sketchfab.com/3d-models/2021-audi-rs6-avant-c8-3d9072a19a3a4c1189bccb49d314e8ce" target="_blank" rel="noopener">2021 Audi RS6 Avant C8 – tonielpro520</a> · CC BY (naamsvermelding vereist)</div>
 </section>
 <aside class="controls">
 <div class="section"><div class="section-title"><strong>02 / Kies jouw auto</strong><small>Merk → model → uitvoering</small></div>
@@ -30,7 +32,7 @@
 <div style="height:9px"></div><label class="toggle-row" for="generation">Generatie / chassiscode</label><input class="select" id="generation" placeholder="Bijv. C8, G80, W206">
 <div style="height:9px"></div><label class="toggle-row" for="year">Bouwjaar</label><select class="select" id="year"></select>
 <div style="height:9px"></div><label class="toggle-row" for="trim">Uitvoering / motor</label><input class="select" id="trim" placeholder="Bijv. RS6 Performance 4.0 TFSI">
-<p class="fine">Selecteer merk en model. Bouwjaar, generatie en uitvoering helpen om een beter passende voorbeeldfoto te vinden.</p></div>
+<p class="fine">De 3D-preview toont nu de Audi RS6. De overige automerken en echte kleur-/onderdelenaanpassing worden pas geactiveerd zodra een geschikt downloadbaar model met controleerbare materialen beschikbaar is.</p></div>
 <div class="section"><div class="section-title"><strong>03 / Wrap kleur</strong><small id="colorName">Nardo Grey</small></div><div class="swatches" id="swatches">
 <button class="swatch" data-color="#85898b" data-name="Nardo Grey" aria-pressed="true"><i style="background:#85898b"></i><span>Grey</span></button>
 <button class="swatch" data-color="#111316" data-name="Gloss Black" aria-pressed="false"><i style="background:#111316"></i><span>Black</span></button>
@@ -49,7 +51,7 @@
 <div class="summary"><h3>Jouw configuratie</h3><p id="summary">Stationwagon concept · Nardo Grey · Gloss</p><p id="extras">Nog geen extra opties geselecteerd</p><button class="cta" id="quote">Vraag offerte aan via WhatsApp ↗</button><p class="fine">Je configuratie wordt als tekst meegestuurd. Prijzen worden persoonlijk op aanvraag bevestigd.</p></div>
 </aside>
 </div>
-<div class="notice"><b>Belangrijk:</b> De auto wordt gekozen via merk en model. Daarna zoeken we online naar een passende voorbeeldfoto. Niet ieder model of iedere uitvoering heeft gegarandeerd een geschikte foto beschikbaar. De RDW levert voertuiggegevens maar geen autofoto’s. De kleurweergave is een visuele benadering en geen exacte simulatie van een echte wrap.</div>
+<div class="notice"><b>Belangrijk:</b> Dit is de eerste werkende 3D-viewertest met een gratis Sketchfab-model. Je kunt de auto draaien en inzoomen. De kleur-, velg- en bodykit-keuzes veranderen de 3D-auto nog niet; daarvoor moeten we het downloadbare model en de afzonderlijke materialen controleren. We tonen dit eerlijk zodat je geen nep-configuratie krijgt.</div>
 </main>
 <footer class="footer">STRADA CUSTOMS · PPF / WRAPPING / BODYKITS</footer>
 
@@ -121,9 +123,9 @@ function clearVehiclePhoto(){
  const img=document.getElementById('carPhoto');
  img.hidden=true;img.removeAttribute('src');
  document.getElementById('carColorOverlay').hidden=true;
- document.getElementById('photoCaption').textContent='KIES EERST JOUW MERK EN MODEL';
- document.getElementById('photoStatus').textContent='WACHT OP AUTOKEuze';
- document.getElementById('photoCredit').textContent='Na het kiezen van een model zoeken we een passende voorbeeldfoto.';
+ document.getElementById('photoCaption').textContent='AUDI RS6 AVANT C8';
+ document.getElementById('photoStatus').textContent='3D-VIEWER';
+ document.getElementById('photoCredit').textContent='Eerste testmodel: Audi RS6 Avant C8.';
 }
 async function loadVehiclePhoto(){
  const make=makeSelect.value, model=modelSelect.value;
