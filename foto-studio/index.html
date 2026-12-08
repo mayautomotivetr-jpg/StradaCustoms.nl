@@ -168,14 +168,13 @@ function applyPhotoColor(){
 }
 let photoRequest=0;
 function clearVehiclePhoto(){
- const img=document.getElementById('carPhoto');
- img.hidden=true;img.removeAttribute('src');
- document.getElementById('carColorOverlay').hidden=true;
- document.getElementById('photoCaption').textContent='AUDI RS6 AVANT C8';
- document.getElementById('photoStatus').textContent='3D-VIEWER';
- document.getElementById('photoCredit').textContent='Eerste testmodel: Audi RS6 Avant C8.';
+ // De oude foto-preview is vervangen door de Sketchfab 3D-viewer.
+ // Geen verwijzingen naar verwijderde foto-elementen uitvoeren.
 }
+
 async function loadVehiclePhoto(){
+ // Modelkeuze is voorlopig alleen configuratie-informatie; de 3D-test toont de Audi RS6.
+ return;
  const make=makeSelect.value, model=modelSelect.value;
  if(!make||!model){clearVehiclePhoto();return;}
  const request=++photoRequest;
