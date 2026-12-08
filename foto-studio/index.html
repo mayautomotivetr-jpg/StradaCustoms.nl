@@ -20,9 +20,9 @@
 <section class="stage">
 <div class="stage-head"><span>01 / 3D preview</span><span class="status">● FOTO WEERGAVE</span></div>
 <div class="viewport" style="height:clamp(340px,48vw,620px);background:#101318">
-<iframe title="Audi RS6 Avant C8 3D-model van Sketchfab" src="https://sketchfab.com/models/3d9072a19a3a4c1189bccb49d314e8ce/embed?autostart=1&preload=1&ui_theme=dark" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy" style="width:100%;height:100%;border:0"></iframe>
+<iframe id="sketchfabViewer" title="Audi RS6 Avant C8 3D-model van Sketchfab" src="" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen style="width:100%;height:100%;border:0"></iframe>
 </div>
-<div class="stage-foot"><span>INTERACTIEVE 3D-PREVIEW · SKETCHFAB</span><span>360° DRAAIEN / ZOOMEN</span></div>
+<div class="stage-foot"><span>INTERACTIEVE 3D-PREVIEW · SKETCHFAB</span><span id="materialStatus">3D-VIEWER LADEN…</span></div>
 <div class="photo-credit">3D-model: <a href="https://sketchfab.com/3d-models/2021-audi-rs6-avant-c8-3d9072a19a3a4c1189bccb49d314e8ce" target="_blank" rel="noopener">2021 Audi RS6 Avant C8 – tonielpro520</a> · CC BY (naamsvermelding vereist)</div>
 </section>
 <aside class="controls">
@@ -55,8 +55,56 @@
 </main>
 <footer class="footer">STRADA CUSTOMS · PPF / WRAPPING / BODYKITS</footer>
 
+<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
 <script type="module">
 const state={color:'Nardo Grey',hex:'#85898b',finish:'Gloss'};
+let sketchApi=null;
+let originalMaterials=[];
+let bodyMaterialIndexes=[];
+const materialStatus=document.getElementById('materialStatus');
+function initSketchfab(){
+ const frame=document.getElementById('sketchfabViewer');
+ const client=new Sketchfab(frame);
+ client.init('3d9072a19a3a4c1189bccb49d314e8ce',{
+  autostart:1,preload:1,ui_theme:'dark',
+  success(api){
+   sketchApi=api;
+   api.start();
+   api.addEventListener('viewerready',()=>{
+    api.getMaterialList((err,materials)=>{
+     if(err||!materials){materialStatus.textContent='MATERIALEN NIET BESCHIKBAAR';return;}
+     originalMaterials=materials.map(m=>JSON.parse(JSON.stringify(m)));
+     bodyMaterialIndexes=materials.map((m,i)=>({m,i})).filter(({m})=>{
+      const n=String(m.name||'').toLowerCase();
+      return /(body|car.?paint|paint|exterior| кузов|karos|лак|bodywork)/i.test(n);
+     }).map(x=>x.i);
+     materialStatus.textContent=bodyMaterialIndexes.length?'LAK KLAAR · '+bodyMaterialIndexes.length+' MATERIA(A)L(EN)':'GEEN HERKENBAAR LAKMATERIAAL';
+     if(bodyMaterialIndexes.length)apply3DColor();
+    });
+   });
+  },
+  error(){materialStatus.textContent='3D-VIEWER KON NIET LADEN';}
+ });
+}
+function apply3DColor(){
+ if(!sketchApi||!bodyMaterialIndexes.length)return;
+ const rgb=[1,3,5].map(i=>parseInt(state.hex.slice(i,i+2),16)/255);
+ let pending=bodyMaterialIndexes.length;
+ bodyMaterialIndexes.forEach(index=>{
+  const material=JSON.parse(JSON.stringify(originalMaterials[index]));
+  let channel=null;
+  if(material.channels?.AlbedoPBR){channel='AlbedoPBR';}
+  else if(material.channels?.DiffuseColor){channel='DiffuseColor';}
+  if(!channel){pending--;return;}
+  material.channels[channel].enable=true;
+  material.channels[channel].color=rgb;
+  sketchApi.setMaterial(material,()=>{
+   pending--;
+   if(pending===0)materialStatus.textContent='LAK AANGEPAST · '+state.color.toUpperCase();
+  });
+ });
+}
+initSketchfab();
 const vehicleCatalog={
  'Alfa Romeo':['Giulia','Stelvio','Tonale','Junior'],
  'Audi':['A1','A3','A4','A5','A6','A7','A8','Q2','Q3','Q5','Q7','Q8','e-tron GT','RS3','RS4','RS5','RS6','RS7'],
@@ -106,11 +154,11 @@ const hexRgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
 document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('click',()=>{
  document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed','false'));
  button.setAttribute('aria-pressed','true');state.color=button.dataset.name;state.hex=button.dataset.color;
- document.getElementById('colorName').textContent=state.color;applyPhotoColor();update();
+ document.getElementById('colorName').textContent=state.color;applyPhotoColor();apply3DColor();update();
 }));
 document.querySelectorAll('#finish .pill').forEach(button=>button.addEventListener('click',()=>{
  document.querySelectorAll('#finish .pill').forEach(x=>x.classList.remove('active'));
- button.classList.add('active');state.finish=button.textContent;applyPhotoColor();update();
+ button.classList.add('active');state.finish=button.textContent;applyPhotoColor();apply3DColor();update();
 }));
 ['ppf','tint','kit','wheels'].forEach(id=>document.getElementById(id).addEventListener('change',update));
 function applyPhotoColor(){
