@@ -94,26 +94,63 @@
     .hero-delay-3 { animation-delay: 0.28s; }
     .hero-delay-4 { animation-delay: 0.38s; }
 
-    /* Subtiele premium animatie voor het grote logo in de hero */
+    /* Premium beweging en een zachte lichtreflectie op het centrale logo */
     @keyframes logoAura {
       0%, 100% {
-        transform: scale(1);
-        filter: drop-shadow(0 0 0 rgba(214, 190, 145, 0));
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 2px rgba(214, 190, 145, 0.08));
       }
-      50% {
-        transform: scale(1.025);
-        filter: drop-shadow(0 0 18px rgba(214, 190, 145, 0.32));
+      35% {
+        transform: translateY(-5px) scale(1.018);
+        filter: drop-shadow(0 0 13px rgba(214, 190, 145, 0.28));
       }
+      68% {
+        transform: translateY(1px) scale(1.008);
+        filter: drop-shadow(0 0 20px rgba(214, 190, 145, 0.38));
+      }
+    }
+
+    @keyframes logoShine {
+      0%, 18% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+      28% { opacity: 0.65; }
+      52% { transform: translateX(140%) skewX(-18deg); opacity: 0; }
+      100% { transform: translateX(140%) skewX(-18deg); opacity: 0; }
+    }
+
+    .hero-logo-wrap {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-logo-wrap::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 42%;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255, 246, 220, 0.34), transparent);
+      filter: blur(7px);
+      animation: logoShine 6.5s ease-in-out 1.4s infinite;
     }
 
     .hero-logo {
+      position: relative;
+      z-index: 1;
       transform-origin: center;
-      animation: logoAura 4.8s ease-in-out 1s infinite;
+      animation: logoAura 5.8s ease-in-out 0.6s infinite;
       will-change: transform, filter;
     }
 
+    .header-logo-motion {
+      animation: logoAura 7s ease-in-out 1.2s infinite;
+      transform-origin: center;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .hero-logo { animation: none; }
+      .hero-logo, .hero-logo-wrap::after, .header-logo-motion { animation: none; }
     }
 
     .motion-text {
@@ -251,7 +288,7 @@
         <img
           src="logo.jpg"
           alt="Strada Customs Logo"
-          class="h-11 sm:h-14 w-auto object-contain logo-blend transition-transform duration-300 group-hover:scale-105"
+          class="h-11 sm:h-14 w-auto object-contain logo-blend header-logo-motion transition-transform duration-300 group-hover:scale-105"
         />
       </a>
 
@@ -294,7 +331,7 @@
     <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
 
       <!-- GROOT ECHT LOGO IN HERO -->
-      <div class="hero-motion hero-delay-1 mx-auto max-w-[230px] sm:max-w-[360px] mb-5 sm:mb-6">
+      <div class="hero-motion hero-delay-1 hero-logo-wrap mx-auto max-w-[230px] sm:max-w-[360px] mb-5 sm:mb-6">
         <img
           src="logo.jpg"
           alt="SC Strada Customs Bodykits Wrapping PPF"
