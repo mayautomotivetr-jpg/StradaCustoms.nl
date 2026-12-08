@@ -90,7 +90,9 @@ const vehicleCatalog={
  'Volvo':['EX30','EX40','EX90','S60','S90','V60','V90','XC40','XC60','XC90']
 };
 const makeSelect=document.getElementById('make'),modelSelect=document.getElementById('model');
+makeSelect.add(new Option('Selecteer automerk',''));
 Object.keys(vehicleCatalog).sort((a,b)=>a.localeCompare(b,'nl')).forEach(make=>makeSelect.add(new Option(make,make)));
+document.getElementById('year').add(new Option('Selecteer bouwjaar',''));
 for(let y=new Date().getFullYear();y>=1990;y--)document.getElementById('year').add(new Option(y,y));
 function fillModels(){modelSelect.replaceChildren(new Option('Selecteer model',''));(vehicleCatalog[makeSelect.value]||[]).forEach(model=>modelSelect.add(new Option(model,model)));update();}
 makeSelect.addEventListener('change',fillModels);modelSelect.addEventListener('change',update);
