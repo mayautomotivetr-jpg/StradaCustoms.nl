@@ -110,32 +110,6 @@
       }
     }
 
-    @keyframes logoShine {
-      0%, 18% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
-      28% { opacity: 0.65; }
-      52% { transform: translateX(140%) skewX(-18deg); opacity: 0; }
-      100% { transform: translateX(140%) skewX(-18deg); opacity: 0; }
-    }
-
-    .hero-logo-wrap {
-      position: relative;
-      isolation: isolate;
-    }
-
-    .hero-logo-wrap::after {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 42%;
-      pointer-events: none;
-      background: linear-gradient(90deg, transparent, rgba(255, 246, 220, 0.34), transparent);
-      filter: blur(7px);
-      animation: logoShine 6.5s ease-in-out 1.4s infinite;
-    }
-
     .hero-logo {
       position: relative;
       z-index: 1;
@@ -150,7 +124,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-logo, .hero-logo-wrap::after, .header-logo-motion { animation: none; }
+      .hero-logo, .header-logo-motion { animation: none; }
     }
 
     .motion-text {
@@ -331,7 +305,7 @@
     <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
 
       <!-- GROOT ECHT LOGO IN HERO -->
-      <div class="hero-motion hero-delay-1 hero-logo-wrap mx-auto max-w-[230px] sm:max-w-[360px] mb-5 sm:mb-6">
+      <div class="hero-motion hero-delay-1 mx-auto max-w-[230px] sm:max-w-[360px] mb-5 sm:mb-6">
         <img
           src="logo.jpg"
           alt="SC Strada Customs Bodykits Wrapping PPF"
