@@ -94,6 +94,28 @@
     .hero-delay-3 { animation-delay: 0.28s; }
     .hero-delay-4 { animation-delay: 0.38s; }
 
+    /* Subtiele premium animatie voor het grote logo in de hero */
+    @keyframes logoAura {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0 rgba(214, 190, 145, 0));
+      }
+      50% {
+        transform: scale(1.025);
+        filter: drop-shadow(0 0 18px rgba(214, 190, 145, 0.32));
+      }
+    }
+
+    .hero-logo {
+      transform-origin: center;
+      animation: logoAura 4.8s ease-in-out 1s infinite;
+      will-change: transform, filter;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-logo { animation: none; }
+    }
+
     .motion-text {
       opacity: 0;
       transform: translateY(18px);
@@ -239,7 +261,7 @@
         <img
           src="logo.jpg"
           alt="SC Strada Customs Bodykits Wrapping PPF"
-          class="w-full h-auto object-contain logo-blend mx-auto"
+          class="w-full h-auto object-contain logo-blend mx-auto hero-logo"
         />
       </div>
 
