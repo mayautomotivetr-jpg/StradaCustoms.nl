@@ -147,6 +147,17 @@
     .luxury-box img {
       transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
     }
+
+    /* Foto's in alle prijspakketten gecentreerd en ruimer tonen. */
+    #tarieven article .relative > img {
+      object-position: center center;
+    }
+    #tarieven .rounded-3xl > .grid article .relative.h-48 {
+      height: 13.5rem;
+    }
+    #tarieven > div > .grid.grid-cols-1.sm\\:grid-cols-2 article .relative.h-44 {
+      height: 12.5rem;
+    }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       .luxury-box:hover img { transform: scale(1.055); filter: saturate(1.08); }
       nav a:not(.bg-platinum) { transition: color 0.25s ease, transform 0.25s ease; }
@@ -220,8 +231,8 @@
       #tarieven .p-5,
       #tarieven .p-7 { padding: 0.9rem; }
       /* Tarieven: compactere fotokaarten en kleinere prijzen op mobiel */
-      #tarieven .relative.h-48 { height: 7.25rem; }
-      #tarieven .relative.h-44 { height: 6.75rem; }
+      #tarieven .relative.h-48 { height: 8rem; }
+      #tarieven .relative.h-44 { height: 7.5rem; }
       #tarieven .grid { gap: 0.55rem; }
       #tarieven .mt-8 { margin-top: 0.85rem; }
       #tarieven .mt-5 { margin-top: 0.55rem; }
