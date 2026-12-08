@@ -219,13 +219,27 @@
       #tarieven .p-6,
       #tarieven .p-5,
       #tarieven .p-7 { padding: 0.9rem; }
-      #tarieven .relative.h-48 { height: 9rem; }
-      #tarieven .relative.h-44 { height: 8.5rem; }
-      #tarieven .grid { gap: 0.65rem; }
-      #tarieven .mt-8 { margin-top: 1.1rem; }
-      #tarieven .mt-5 { margin-top: 0.8rem; }
-      #tarieven .text-2xl { font-size: 1.15rem; }
-      #tarieven .text-lg { font-size: 1rem; }
+      /* Tarieven: compactere fotokaarten en kleinere prijzen op mobiel */
+      #tarieven .relative.h-48 { height: 7.25rem; }
+      #tarieven .relative.h-44 { height: 6.75rem; }
+      #tarieven .grid { gap: 0.55rem; }
+      #tarieven .mt-8 { margin-top: 0.85rem; }
+      #tarieven .mt-5 { margin-top: 0.55rem; }
+      #tarieven .text-2xl { font-size: 1.05rem; }
+      #tarieven .text-lg { font-size: 0.9rem; }
+      #tarieven article > div.p-5,
+      #tarieven article > div.p-6,
+      #tarieven article > div.p-6.sm\\:p-7 { padding: 0.7rem; }
+      #tarieven article h4,
+      #tarieven article h3 { font-size: 0.9rem; }
+      #tarieven article p { font-size: 0.72rem; line-height: 1.4; }
+      #tarieven article p.font-display { font-size: 0.95rem; line-height: 1.25; }
+      #tarieven > div > .grid.grid-cols-1.sm\\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #tarieven > div > .grid.grid-cols-1.sm\\:grid-cols-2 article:last-child { grid-column: 1 / -1; }
+      #tarieven .rounded-3xl > .p-6 { padding: 0.85rem; }
+      #tarieven .rounded-3xl > .p-6 h3 { font-size: 1.25rem; }
+      #tarieven .rounded-3xl > .p-6 p { font-size: 0.75rem; }
+      #tarieven .rounded-3xl > .grid article p.min-h-\\[48px\\] { min-height: 0; }
       #pakketten .pkg-tab { padding: 0.6rem 0.45rem; font-size: 0.62rem; }
       #pakketten .luxury-box { padding: 1rem; }
       #over-ons .luxury-box { padding: 1rem; }
