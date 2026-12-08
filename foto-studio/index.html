@@ -96,7 +96,9 @@ document.getElementById('year').add(new Option('Selecteer bouwjaar',''));
 for(let y=new Date().getFullYear();y>=1990;y--)document.getElementById('year').add(new Option(y,y));
 function fillModels(){modelSelect.replaceChildren(new Option('Selecteer model',''));(vehicleCatalog[makeSelect.value]||[]).forEach(model=>modelSelect.add(new Option(model,model)));clearVehiclePhoto();update();}
 makeSelect.addEventListener('change',fillModels);modelSelect.addEventListener('change',()=>{update();loadVehiclePhoto();});
-['generation','year','trim'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+['generation','trim'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+document.getElementById('generation').addEventListener('change',()=>{update();loadVehiclePhoto();});
+document.getElementById('year').addEventListener('change',()=>{update();loadVehiclePhoto();});
 fillModels();
 const hexRgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
 document.querySelectorAll('.swatch').forEach(button=>button.addEventListener('click',()=>{
