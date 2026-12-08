@@ -128,6 +128,43 @@
       transform: translateY(0);
     }
 
+    /* Extra subtiele interacties door de hele homepage */
+    .luxury-box {
+      transform: translateY(0);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.4s ease;
+    }
+    .luxury-box img {
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .luxury-box:hover img { transform: scale(1.055); filter: saturate(1.08); }
+      nav a:not(.bg-platinum) { transition: color 0.25s ease, transform 0.25s ease; }
+      nav a:not(.bg-platinum):hover { transform: translateY(-2px); }
+      section a[href^="#"], section a[href^="foto-studio"] { transition: transform 0.25s ease, box-shadow 0.3s ease, background-color 0.25s ease; }
+      section a[href^="#"]:hover, section a[href^="foto-studio"]:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
+    }
+    section h2::after {
+      content: "";
+      display: block;
+      width: 42px;
+      height: 2px;
+      margin: 12px auto 0;
+      background: linear-gradient(90deg, transparent, #DFD8CC, transparent);
+      opacity: 0.75;
+      transform: scaleX(0.65);
+      transition: transform 0.7s ease;
+    }
+    section h2.is-visible::after { transform: scaleX(1.35); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .motion-text { opacity: 1; transform: none; }
+    }
+
     .nav-blur {
       background: rgba(6, 6, 8, 0.88);
       backdrop-filter: blur(18px);
@@ -651,6 +688,15 @@
     }, { threshold: 0.08 });
 
     document.querySelectorAll('.motion-text').forEach(el => motionObserver.observe(el));
+
+    // Laat ook servicekaarten en sectiekoppen rustig verschijnen tijdens scrollen.
+    document.querySelectorAll('section h2, .luxury-box, section article').forEach((el, index) => {
+      if (!el.classList.contains('motion-text')) {
+        el.classList.add('motion-text');
+        el.style.transitionDelay = String(Math.min(index % 5, 4) * 65) + 'ms';
+        motionObserver.observe(el);
+      }
+    });
 
     const packages = {
       'ppf-front': {
