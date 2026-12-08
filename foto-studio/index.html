@@ -65,7 +65,7 @@ async function loadRdwMakes(){
 }
 async function loadRdwModels(brand){
  try{
-  const safe=brand.replace(/'/g,"''');
+  const safe=brand.replace(/'/g,"''");
   const url=rdwEndpoint+'?'+new URLSearchParams({$select:'handelsbenaming',$where:"merk='"+safe+"'",$group:'handelsbenaming',$limit:'5000'});
   const response=await fetch(url);if(!response.ok)throw new Error('RDW modellen niet beschikbaar');
   const rows=await response.json(),known=new Set([...model.options].map(o=>o.value.toLowerCase()));
