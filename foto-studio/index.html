@@ -15,13 +15,13 @@
 <body>
 <header class="top"><a class="wordmark" href="https://stradacustoms.nl/">STRADA CUSTOMS<span>PRECISION AUTOMOTIVE STYLING</span></a><a class="back" href="https://stradacustoms.nl/">← Terug naar website</a></header>
 <main class="wrap">
-<div class="intro"><div><div class="eyebrow">Strada Customs / Configureer jouw auto</div><h1>Build your<br>own style.</h1></div><p>Stel jouw uitvoering samen. Kies jouw auto, wrapkleur, afwerking en details. De foto dient als voorbeeld; jouw wensen sturen we direct naar Strada Customs.</p></div>
+<div class="intro"><div><div class="eyebrow">Strada Customs / Configureer jouw auto</div><h1>Build your<br>own style.</h1></div><p>Kies eerst merk, model, bouwjaar en uitvoering. We zoeken daarna een passende foto van dat automodel. Vervolgens stel je de wrapkleur en styling samen.</p></div>
 <div class="studio">
 <section class="stage">
 <div class="stage-head"><span>01 / Foto preview</span><span class="status">● FOTO WEERGAVE</span></div>
-<div class="viewport photo-viewport"><img class="car-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Audi_RS6_Avant_C8.jpg/1280px-Audi_RS6_Avant_C8.jpg" alt="Audi RS6 Avant C8, voorbeeldfoto" loading="eager"><div class="car-color-overlay" id="carColorOverlay" aria-hidden="true"></div><div class="photo-caption">VOORBEELDVOERTUIG · AUDI RS6 AVANT C8</div></div>
-<div class="stage-foot"><span>FOTOPREVIEW · GEEN 3D-MODEL</span><span>FOTO ALS REFERENTIE</span></div>
-<div class="photo-credit">Foto: Alexandre Prévot · <a href="https://commons.wikimedia.org/wiki/File:Audi_RS6_Avant_C8.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a></div>
+<div class="viewport photo-viewport" id="photoViewport"><img class="car-photo" id="carPhoto" alt="Foto van het gekozen automodel" loading="eager" hidden><div class="car-color-overlay" id="carColorOverlay" aria-hidden="true" hidden></div><div class="photo-caption" id="photoCaption">KIES EERST JOUW MERK EN MODEL</div></div>
+<div class="stage-foot"><span>FOTOPREVIEW · GEEN 3D-MODEL</span><span id="photoStatus">WACHT OP AUTOKEuze</span></div>
+<div class="photo-credit" id="photoCredit">Na het kiezen van een model zoeken we een passende voorbeeldfoto.</div>
 </section>
 <aside class="controls">
 <div class="section"><div class="section-title"><strong>02 / Kies jouw auto</strong><small>Merk → model → uitvoering</small></div>
@@ -30,7 +30,7 @@
 <div style="height:9px"></div><label class="toggle-row" for="generation">Generatie / chassiscode</label><input class="select" id="generation" placeholder="Bijv. C8, G80, W206">
 <div style="height:9px"></div><label class="toggle-row" for="year">Bouwjaar</label><select class="select" id="year"></select>
 <div style="height:9px"></div><label class="toggle-row" for="trim">Uitvoering / motor</label><input class="select" id="trim" placeholder="Bijv. RS6 Performance 4.0 TFSI">
-<p class="fine">Vul de generatie en uitvoering exact in zoals op jouw auto. De catalogus wordt stapsgewijs uitgebreid.</p></div>
+<p class="fine">Selecteer merk en model. Bouwjaar, generatie en uitvoering helpen om een beter passende voorbeeldfoto te vinden.</p></div>
 <div class="section"><div class="section-title"><strong>03 / Wrap kleur</strong><small id="colorName">Nardo Grey</small></div><div class="swatches" id="swatches">
 <button class="swatch" data-color="#85898b" data-name="Nardo Grey" aria-pressed="true"><i style="background:#85898b"></i><span>Grey</span></button>
 <button class="swatch" data-color="#111316" data-name="Gloss Black" aria-pressed="false"><i style="background:#111316"></i><span>Black</span></button>
@@ -49,7 +49,7 @@
 <div class="summary"><h3>Jouw configuratie</h3><p id="summary">Stationwagon concept · Nardo Grey · Gloss</p><p id="extras">Nog geen extra opties geselecteerd</p><button class="cta" id="quote">Vraag offerte aan via WhatsApp ↗</button><p class="fine">Je configuratie wordt als tekst meegestuurd. Prijzen worden persoonlijk op aanvraag bevestigd.</p></div>
 </aside>
 </div>
-<div class="notice"><b>Belangrijk:</b> De voertuigkeuze bevat een startcatalogus met gangbare Europese merken en modellen. De gekozen voertuiggegevens worden meegestuurd met de offerteaanvraag. De foto is een voorbeeld van een Audi RS6 Avant C8. De gekozen kleur wordt als kleurlaag over de carrosserie van de voorbeeldfoto weergegeven. Dit is een visuele benadering; licht, reflecties en kleine details kunnen afwijken van een echte wrap. Voor andere automodellen zijn eigen, passende foto’s nodig.</div>
+<div class="notice"><b>Belangrijk:</b> De auto wordt gekozen via merk en model. Daarna zoeken we online naar een passende voorbeeldfoto. Niet ieder model of iedere uitvoering heeft gegarandeerd een geschikte foto beschikbaar. De RDW levert voertuiggegevens maar geen autofoto’s. De kleurweergave is een visuele benadering en geen exacte simulatie van een echte wrap.</div>
 </main>
 <footer class="footer">STRADA CUSTOMS · PPF / WRAPPING / BODYKITS</footer>
 
@@ -94,8 +94,8 @@ makeSelect.add(new Option('Selecteer automerk',''));
 Object.keys(vehicleCatalog).sort((a,b)=>a.localeCompare(b,'nl')).forEach(make=>makeSelect.add(new Option(make,make)));
 document.getElementById('year').add(new Option('Selecteer bouwjaar',''));
 for(let y=new Date().getFullYear();y>=1990;y--)document.getElementById('year').add(new Option(y,y));
-function fillModels(){modelSelect.replaceChildren(new Option('Selecteer model',''));(vehicleCatalog[makeSelect.value]||[]).forEach(model=>modelSelect.add(new Option(model,model)));update();}
-makeSelect.addEventListener('change',fillModels);modelSelect.addEventListener('change',update);
+function fillModels(){modelSelect.replaceChildren(new Option('Selecteer model',''));(vehicleCatalog[makeSelect.value]||[]).forEach(model=>modelSelect.add(new Option(model,model)));clearVehiclePhoto();update();}
+makeSelect.addEventListener('change',fillModels);modelSelect.addEventListener('change',()=>{update();loadVehiclePhoto();});
 ['generation','year','trim'].forEach(id=>document.getElementById(id).addEventListener('input',update));
 fillModels();
 const hexRgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
@@ -113,6 +113,53 @@ function applyPhotoColor(){
  const overlay=document.getElementById('carColorOverlay');
  overlay.style.setProperty('--car-color',state.hex);
  overlay.style.opacity=state.finish==='Matte'?'0.92':state.finish==='Satin'?'0.78':state.finish==='Metallic'?'0.88':'0.82';
+}
+let photoRequest=0;
+function clearVehiclePhoto(){
+ const img=document.getElementById('carPhoto');
+ img.hidden=true;img.removeAttribute('src');
+ document.getElementById('carColorOverlay').hidden=true;
+ document.getElementById('photoCaption').textContent='KIES EERST JOUW MERK EN MODEL';
+ document.getElementById('photoStatus').textContent='WACHT OP AUTOKEuze';
+ document.getElementById('photoCredit').textContent='Na het kiezen van een model zoeken we een passende voorbeeldfoto.';
+}
+async function loadVehiclePhoto(){
+ const make=makeSelect.value, model=modelSelect.value;
+ if(!make||!model){clearVehiclePhoto();return;}
+ const request=++photoRequest;
+ const generation=document.getElementById('generation').value.trim();
+ const year=document.getElementById('year').value;
+ const query=[make,model,generation,year,'car'].filter(Boolean).join(' ');
+ const caption=document.getElementById('photoCaption');
+ document.getElementById('carPhoto').hidden=true;
+ document.getElementById('carColorOverlay').hidden=true;
+ caption.textContent='FOTO WORDT GEZOCHT · '+make.toUpperCase()+' '+model.toUpperCase();
+ document.getElementById('photoStatus').textContent='FOTO ZOEKEN…';
+ document.getElementById('photoCredit').textContent='We zoeken een passende voorbeeldfoto van dit model.';
+ try{
+  const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch='+encodeURIComponent(query)+'&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1400&format=json&origin=*';
+  const response=await fetch(api);
+  if(!response.ok)throw new Error('Image search failed');
+  const data=await response.json();
+  if(request!==photoRequest)return;
+  const pages=Object.values(data.query?.pages||{}).sort((a,b)=>(a.index||999)-(b.index||999));
+  const page=pages.find(p=>p.imageinfo?.[0]?.thumburl&&/\.(jpe?g|png|webp)$/i.test(p.title||''));
+  if(!page){throw new Error('No matching photo found');}
+  const info=page.imageinfo[0], img=document.getElementById('carPhoto');
+  img.onload=()=>{if(request!==photoRequest)return;img.hidden=false;document.getElementById('carColorOverlay').hidden=false;document.getElementById('photoStatus').textContent='PASSENDE MODEL-FOTO';};
+  img.onerror=()=>{if(request===photoRequest){img.hidden=true;document.getElementById('photoStatus').textContent='FOTO NIET BESCHIKBAAR';caption.textContent='GEEN BRUIKBARE FOTO GEVONDEN';}};
+  img.alt=make+' '+model+' voorbeeldfoto';img.src=info.thumburl;
+  caption.textContent='VOORBEELDFOTO · '+make.toUpperCase()+' '+model.toUpperCase();
+  const source=info.descriptionurl||('https://commons.wikimedia.org/wiki/'+encodeURIComponent(page.title.replaceAll(' ','_')));
+  const credit=info.extmetadata?.Artist?.value?.replace(/<[^>]*>/g,'').trim()||'Wikimedia Commons-bijdrager';
+  const link=document.createElement('a');link.href=source;link.target='_blank';link.rel='noopener';link.textContent='Bekijk originele foto op Wikimedia Commons';
+  const creditNode=document.getElementById('photoCredit');creditNode.replaceChildren(document.createTextNode('Foto: '+credit+' · '),link);
+ }catch(error){
+  if(request!==photoRequest)return;
+  document.getElementById('photoStatus').textContent='GEEN FOTO GEVONDEN';
+  caption.textContent='VOOR DIT MODEL IS NOG GEEN FOTO BESCHIKBAAR';
+  document.getElementById('photoCredit').textContent='Kies een ander model of probeer het later opnieuw. We tonen bewust geen foto van een verkeerd automodel.';
+ }
 }
 function update(){
  const extras=[];
