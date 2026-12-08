@@ -63,7 +63,15 @@ let selectedMaterial=null;
 const materialStatus=document.getElementById('materialStatus');
 function initSketchfab(){
  const frame=document.getElementById('sketchfabViewer');
- const client=new Sketchfab(frame);
+ if(typeof Sketchfab==='undefined'){
+  materialStatus.textContent='3D-VIEWER NIET BESCHIKBAAR · KLEURKEUZE BLIJFT WERKEN';
+  return;
+ }
+ let client;
+ try{client=new Sketchfab(frame);}catch(error){
+  materialStatus.textContent='3D-VIEWER KON NIET STARTEN · KLEURKEUZE BLIJFT WERKEN';
+  return;
+ }
  client.init('3d9072a19a3a4c1189bccb49d314e8ce',{
   autostart:1,preload:1,ui_theme:'dark',
   success(api){
@@ -102,7 +110,7 @@ function apply3DColor(){
   materialStatus.textContent='KLEUR TOEGEPAST OP: '+(material.name||'GESELECTEERD DEEL').toUpperCase();
  });
 }
-initSketchfab();
+// Start the optional 3D viewer only after the configurator controls are wired.
 const vehicleCatalog={
  'Alfa Romeo':['Giulia','Stelvio','Tonale','Junior'],
  'Audi':['A1','A3','A4','A5','A6','A7','A8','Q2','Q3','Q5','Q7','Q8','e-tron GT','RS3','RS4','RS5','RS6','RS7'],
@@ -160,7 +168,9 @@ document.querySelectorAll('#finish .pill').forEach(button=>button.addEventListen
 }));
 ['ppf','tint','kit','wheels'].forEach(id=>document.getElementById(id).addEventListener('change',update));
 function applyPhotoColor(){
+ // Foto-overlay is niet aanwezig in de huidige 3D-preview; kleurkeuze mag daardoor niet vastlopen.
  const overlay=document.getElementById('carColorOverlay');
+ if(!overlay)return;
  overlay.style.setProperty('--car-color',state.hex);
  overlay.style.opacity=state.finish==='Matte'?'0.92':state.finish==='Satin'?'0.78':state.finish==='Metallic'?'0.88':'0.82';
 }
@@ -220,6 +230,8 @@ function update(){
  document.getElementById('summary').textContent=(car||'Selecteer jouw auto')+' · '+state.color+' · '+state.finish;
  document.getElementById('extras').textContent=extras.length?extras.join(' · '):'Nog geen extra opties geselecteerd';
 }
+// Initialize the optional viewer after all page controls are ready.
+initSketchfab();
 document.getElementById('quote').addEventListener('click',()=>{
  const message='Hallo Strada Customs! Ik wil graag een offerte voor deze configuratie:\n'+document.getElementById('summary').textContent+'\n'+document.getElementById('extras').textContent;
  window.open('https://wa.me/31643895601?text='+encodeURIComponent(message),'_blank','noopener');
