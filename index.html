@@ -257,6 +257,33 @@
       footer { padding-top: 1.25rem; padding-bottom: 1.25rem; }
       footer > div { gap: 0.5rem; font-size: 0.65rem; }
       body > a[aria-label="Direct WhatsApp bericht sturen"] { bottom: 0.65rem; right: 0.65rem; padding: 0.65rem 0.85rem; }
+
+      /* Mobiele prijspagina: vierkante fotovakken en kaarten naast elkaar */
+      #tarieven .rounded-3xl > .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #tarieven .rounded-3xl > .grid article .relative.h-48 {
+        height: auto;
+        aspect-ratio: 1 / 1;
+      }
+      #tarieven > div > .grid.grid-cols-1.sm\\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #tarieven > div > .grid.grid-cols-1.sm\\:grid-cols-2 article:last-child {
+        grid-column: auto;
+      }
+      #tarieven > div > .grid.grid-cols-1.sm\\:grid-cols-2 article .relative.h-44 {
+        height: auto;
+        aspect-ratio: 1 / 1;
+      }
+      #tarieven article > div.p-5,
+      #tarieven article > div.p-6,
+      #tarieven article > div.p-6.sm\\:p-7 {
+        padding: 0.65rem;
+      }
+      #tarieven article p.text-sm { display: none; }
+      #tarieven article p.font-display { font-size: 0.9rem; }
+      #tarieven article p.mt-5 { margin-top: 0.4rem; }
     }
   </style>
 </head>
