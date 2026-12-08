@@ -70,8 +70,9 @@
     }
 
     .logo-blend {
-      /* Laat de donkere JPG-achtergrond optisch wegvallen op de website. */
+      /* Donkere JPG-achtergrond wegdrukken, lichte logo-details behouden. */
       mix-blend-mode: screen;
+      filter: brightness(1.35) contrast(8);
     }
 
     @keyframes heroGlide {
