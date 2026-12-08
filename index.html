@@ -320,7 +320,6 @@
 
       <!-- DESKTOP LINKS -->
       <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-[11px] uppercase tracking-[0.14em] text-zinc-300 font-semibold shrink-0">
-        <a href="#pakketten" class="hover:text-platinum transition whitespace-nowrap">Pakketten</a>
         <a href="#tarieven" class="hover:text-platinum transition whitespace-nowrap">Tarieven</a>
         <a href="#over-ons" class="hover:text-platinum transition whitespace-nowrap">Wie zijn wij</a>
         <a href="#studio" class="hover:text-platinum transition whitespace-nowrap">Studio &amp; Mobiel</a>
@@ -344,7 +343,6 @@
 
     <!-- MOBIEL MENU (SLUIT AUTOMATISCH BIJ KLIK) -->
     <div id="mobileDrawer" class="hidden md:hidden nav-blur border-b border-white/10 px-4 py-5 space-y-3 text-sm">
-      <a href="#pakketten" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-zinc-200 hover:bg-white/5 hover:text-platinum font-medium">Pakketten</a>
       <a href="#tarieven" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-zinc-200 hover:bg-white/5 hover:text-platinum font-medium">Tarieven</a>
       <a href="#over-ons" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-zinc-200 hover:bg-white/5 hover:text-platinum font-medium">Wie zijn wij</a>
       <a href="#studio" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-zinc-200 hover:bg-white/5 hover:text-platinum font-medium">Studio &amp; Mobiel</a>
@@ -541,47 +539,6 @@
   </section>
 
 
-  <!-- INTERACTIEVE PAKKET SELECTOR -->
-  <section id="pakketten" class="py-16 sm:py-24 secondary-bg-photo border-y border-white/10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="motion-text text-center max-w-2xl mx-auto">
-        <span class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-platinum font-semibold">02 / Pakketten</span>
-        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1.5 sm:mt-2">Stel Je Aanvraag Samen</h2>
-        <p class="text-sm sm:text-base text-zinc-300 mt-2.5 sm:mt-3">Tik op een pakket om de details te bekijken en neem het direct mee naar het offerteformulier.</p>
-      </div>
-
-      <div class="motion-text mt-7 sm:mt-9 grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2 sm:gap-2.5" id="pkgTabs">
-        <button data-pkg="ppf-front" class="pkg-tab active px-3.5 sm:px-5 py-3 sm:py-2.5 rounded-full text-[11px] sm:text-xs uppercase tracking-wider font-bold bg-platinum text-carbon transition">
-          Front-End PPF
-        </button>
-        <button data-pkg="ppf-full" class="pkg-tab px-3.5 sm:px-5 py-3 sm:py-2.5 rounded-full text-[11px] sm:text-xs uppercase tracking-wider font-semibold bg-black/60 text-zinc-300 border border-white/15 hover:text-white transition">
-          Full Body PPF
-        </button>
-        <button data-pkg="full-wrap" class="pkg-tab px-3.5 sm:px-5 py-3 sm:py-2.5 rounded-full text-[11px] sm:text-xs uppercase tracking-wider font-semibold bg-black/60 text-zinc-300 border border-white/15 hover:text-white transition">
-          Full Car Wrap
-        </button>
-        <button data-pkg="styling-pack" class="pkg-tab px-3.5 sm:px-5 py-3 sm:py-2.5 rounded-full text-[11px] sm:text-xs uppercase tracking-wider font-semibold bg-black/60 text-zinc-300 border border-white/15 hover:text-white transition">
-          Chrome + Bodykit
-        </button>
-      </div>
-
-      <div class="motion-text luxury-box mt-6 sm:mt-8 rounded-2xl sm:rounded-3xl p-6 sm:p-10">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
-          <div class="max-w-2xl">
-            <span id="pkgSubtitle" class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-platinum font-semibold">POPULAIR VOOR NIEUWE AUTO'S</span>
-            <h3 id="pkgTitle" class="font-display text-xl sm:text-3xl font-bold text-white mt-1.5 sm:mt-2">Front-End Paint Protection Film</h3>
-            <p id="pkgText" class="text-sm sm:text-base text-zinc-300 mt-2.5 sm:mt-3 leading-relaxed">
-              Beschermt voorbumper, motorkap, koplampen en buitenspiegels tegen steenslag en insectenschade met zelfhelende folie.
-            </p>
-          </div>
-          <a href="#contact" id="applyPkgBtn" class="w-full lg:w-auto shrink-0 px-7 py-4 rounded-full bg-platinum hover:bg-white active:scale-[0.99] text-carbon font-bold text-xs uppercase tracking-[0.16em] text-center transition">
-            Kies Dit Pakket
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- WIE ZIJN WIJ -->
   <section id="over-ons" class="py-16 sm:py-24 bg-[#0B0C10] border-y border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -770,71 +727,6 @@
         el.style.transitionDelay = String(Math.min(index % 5, 4) * 65) + 'ms';
         motionObserver.observe(el);
       }
-    });
-
-    const packages = {
-      'ppf-front': {
-        sub: "POPULAIR VOOR NIEUWE AUTO'S",
-        title: 'Front-End Paint Protection Film',
-        text: 'Beschermt voorbumper, motorkap, koplampen en buitenspiegels tegen steenslag en insectenschade met zelfhelende folie.',
-        val: 'Front-End PPF'
-      },
-      'ppf-full': {
-        sub: 'MAXIMALE BESCHERMING RONDOM',
-        title: 'Full Body Paint Protection Film',
-        text: 'Volledige lakbescherming over de hele auto in hoogglans of satin stealth mat met onzichtbare randafwerking.',
-        val: 'Full Body PPF'
-      },
-      'full-wrap': {
-        sub: 'COMPLETE KLEURTRANSFORMATIE',
-        title: 'Full Car Wrapping',
-        text: 'Geef je auto een compleet nieuwe kleur of finish met hoogwaardige vinylfolie, strak afgewerkt tot in de naden.',
-        val: 'Full Car Wrap'
-      },
-      'styling-pack': {
-        sub: 'SPORTIEVE & DONKERE UITSTRALING',
-        title: 'Chrome Delete & Custom Bodykit',
-        text: 'Alle chroomlijsten strak zwart afgewerkt in combinatie met frontlip, diffuser of spoiler voor een agressieve OEM+ look.',
-        val: 'Chrome Delete + Bodykit'
-      }
-    };
-
-    let selectedPkg = 'ppf-front';
-    const pkgTitleEl = document.getElementById('pkgTitle');
-    const pkgSubtitleEl = document.getElementById('pkgSubtitle');
-    const pkgTextEl = document.getElementById('pkgText');
-
-    document.querySelectorAll('.pkg-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        selectedPkg = tab.dataset.pkg;
-        document.querySelectorAll('.pkg-tab').forEach(t => {
-          t.classList.remove('active', 'bg-platinum', 'text-carbon', 'font-bold');
-          t.classList.add('bg-black/60', 'text-zinc-300', 'border', 'border-white/15', 'font-semibold');
-        });
-        tab.classList.remove('bg-black/60', 'text-zinc-300', 'border', 'border-white/15', 'font-semibold');
-        tab.classList.add('active', 'bg-platinum', 'text-carbon', 'font-bold');
-
-        [pkgSubtitleEl, pkgTitleEl, pkgTextEl].forEach(el => {
-          el.style.opacity = '0';
-          el.style.transform = 'translateY(8px)';
-          el.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
-        });
-
-        setTimeout(() => {
-          pkgSubtitleEl.textContent = packages[selectedPkg].sub;
-          pkgTitleEl.textContent = packages[selectedPkg].title;
-          pkgTextEl.textContent = packages[selectedPkg].text;
-
-          [pkgSubtitleEl, pkgTitleEl, pkgTextEl].forEach(el => {
-            el.style.opacity = '1';
-            el.style.transform = 'translateY(0)';
-          });
-        }, 150);
-      });
-    });
-
-    document.getElementById('applyPkgBtn').addEventListener('click', () => {
-      document.getElementById('dienst').value = packages[selectedPkg].val;
     });
 
     const waNumber = '31643895601';
