@@ -127,8 +127,7 @@ $('plate').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault()
   model.value=modelNaam;model.disabled=false;
   const y=(v.datum_eerste_toelating||'').slice(0,4);
   if(y){if(![...year.options].some(o=>o.value===y))year.add(new Option(y,y));year.value=y;}
-  else year.value='Onbekend';
-  if(year.value==='Onbekend'&&![...year.options].some(o=>o.value==='Onbekend'))year.add(new Option('Bouwjaar niet vermeld','Onbekend'));
+  else{if(![...year.options].some(o=>o.value==='Onbekend'))year.add(new Option('Bouwjaar niet vermeld','Onbekend'));year.value='Onbekend';}
   plateData={kenteken,merk:rawMake,model:handels||'Niet vermeld',bouwjaar:y||'Niet vermeld'};
   $('plateFeedback').textContent='Auto gevonden: '+[found,handels||'model niet vermeld',y||'bouwjaar niet vermeld'].filter(Boolean).join(' · ')+'. We gaan door naar stap 2.';
   loadVehiclePhoto();setStep(2);
