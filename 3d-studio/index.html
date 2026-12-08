@@ -23,8 +23,14 @@
 <div class="stage-foot"><span>REALISTISCH WAGONMODEL · LOGO-VRIJ</span><span>360° INTERACTIEF</span></div>
 </section>
 <aside class="controls">
-<div class="section"><div class="section-title"><strong>02 / Basisvoertuig</strong><small>Model 01</small></div><select class="select" id="vehicle"><option>Sportieve stationwagon · conceptmodel (geen exacte RS6)</option></select></div>
-<div class="section"><div class="section-title"><strong>03 / Wrap kleur</strong><small id="colorName">Nardo Grey</small></div><div class="swatches" id="swatches">
+<div class="section"><div class="section-title"><strong>02 / Kies jouw auto</strong><small>Merk → model → uitvoering</small></div>
+<label class="toggle-row" for="make">Automerk</label><select class="select" id="make"></select>
+<div style="height:9px"></div><label class="toggle-row" for="model">Model</label><select class="select" id="model"></select>
+<div style="height:9px"></div><label class="toggle-row" for="generation">Generatie / chassiscode</label><input class="select" id="generation" placeholder="Bijv. C8, G80, W206">
+<div style="height:9px"></div><label class="toggle-row" for="year">Bouwjaar</label><select class="select" id="year"></select>
+<div style="height:9px"></div><label class="toggle-row" for="trim">Uitvoering / motor</label><input class="select" id="trim" placeholder="Bijv. RS6 Performance 4.0 TFSI">
+<p class="fine">Vul de generatie en uitvoering exact in zoals op jouw auto. De catalogus wordt stapsgewijs uitgebreid.</p></div>
+<div class="section"><div class="section-title"><strong>03 / Wrap kleur</strong><small id="colorName">Nardo Grey</small></div><div class="section"><div class="section-title"><strong>03 / Wrap kleur</strong><small id="colorName">Nardo Grey</small></div><div class="swatches" id="swatches">
 <button class="swatch" data-color="#85898b" data-name="Nardo Grey" aria-pressed="true"><i style="background:#85898b"></i><span>Grey</span></button>
 <button class="swatch" data-color="#111316" data-name="Gloss Black" aria-pressed="false"><i style="background:#111316"></i><span>Black</span></button>
 <button class="swatch" data-color="#d9d5cc" data-name="Ice White" aria-pressed="false"><i style="background:#d9d5cc"></i><span>White</span></button>
@@ -42,13 +48,54 @@
 <div class="summary"><h3>Jouw configuratie</h3><p id="summary">Stationwagon concept · Nardo Grey · Gloss</p><p id="extras">Nog geen extra opties geselecteerd</p><button class="cta" id="quote">Vraag offerte aan via WhatsApp ↗</button><p class="fine">Je configuratie wordt als tekst meegestuurd. Prijzen worden persoonlijk op aanvraag bevestigd.</p></div>
 </aside>
 </div>
-<div class="notice"><b>Belangrijk:</b> dit is nu een echt, gedetailleerd 3D-wagenmodel met commerciële CC0-gebruiksrechten, maar het is een generieke stationwagon en geen exacte Audi RS6 C8. Het beschikbare model heeft één materiaal; kleurkeuzes kleuren daarom voorlopig het hele model mee. Voor een perfecte wrap-preview per carrosseriedeel en een exacte RS6-vorm is een apart, gedetailleerd model met passende rechten nodig.</div>
+<div class="notice"><b>Belangrijk:</b> De voertuigkeuze bevat een startcatalogus met gangbare Europese merken en modellen. De gekozen voertuiggegevens worden meegestuurd met de offerteaanvraag. De 3D-preview is voorlopig een generiek conceptmodel: een exacte 3D-auto verschijnt pas wanneer daarvoor een passend model met geldige gebruiksrechten beschikbaar is.</div>
 </main>
 <footer class="footer">STRADA CUSTOMS · VLAARDINGEN · PPF / WRAPPING / BODYKITS</footer>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script>
 <script type="module">
 const viewer=document.getElementById('carModel');
 const state={color:'Nardo Grey',finish:'Gloss'};
+const vehicleCatalog={
+ 'Alfa Romeo':['Giulia','Stelvio','Tonale','Junior'],
+ 'Audi':['A1','A3','A4','A5','A6','A7','A8','Q2','Q3','Q5','Q7','Q8','e-tron GT','RS3','RS4','RS5','RS6','RS7'],
+ 'Bentley':['Bentayga','Continental GT','Flying Spur'],
+ 'BMW':['1 Serie','2 Serie','3 Serie','4 Serie','5 Serie','7 Serie','8 Serie','X1','X3','X5','X6','X7','i4','i5','i7','iX','M2','M3','M4','M5'],
+ 'Cupra':['Born','Formentor','Leon','Terramar','Tavascan'],
+ 'DS Automobiles':['DS 3','DS 4','DS 7','DS 9'],
+ 'Ferrari':['296 GTB','296 GTS','812','F8 Tributo','Purosangue','Roma','SF90'],
+ 'Fiat':['500','500e','600','Panda','Tipo'],
+ 'Ford':['Fiesta','Focus','Kuga','Puma','Mustang','Mustang Mach-E','Explorer'],
+ 'Honda':['Civic','CR-V','HR-V','Jazz','ZR-V'],
+ 'Hyundai':['i10','i20','i30','IONIQ 5','IONIQ 6','Kona','Tucson','Santa Fe'],
+ 'Jaguar':['E-Pace','F-Pace','F-Type','I-Pace','XF'],
+ 'Kia':['Ceed','EV3','EV6','EV9','Niro','Picanto','Sportage','Sorento'],
+ 'Lamborghini':['Aventador','Huracán','Revuelto','Urus'],
+ 'Land Rover':['Defender','Discovery','Discovery Sport','Range Rover','Range Rover Evoque','Range Rover Sport','Range Rover Velar'],
+ 'Lexus':['ES','LBX','LC','LS','NX','RX','RZ','UX'],
+ 'Maserati':['Ghibli','Grecale','GranTurismo','Levante','MC20','Quattroporte'],
+ 'Mazda':['2','3','6','CX-30','CX-5','CX-60','MX-5'],
+ 'McLaren':['570S','600LT','720S','750S','Artura','GT'],
+ 'Mercedes-Benz':['A-Klasse','B-Klasse','C-Klasse','E-Klasse','S-Klasse','CLA','CLS','CLE','GLA','GLB','GLC','GLE','GLS','G-Klasse','EQA','EQE','EQS','AMG GT'],
+ 'MINI':['Cooper','Cooper 5-deurs','Countryman','Aceman'],
+ 'Nissan':['Juke','Leaf','Qashqai','X-Trail','Ariya','GT-R'],
+ 'Opel':['Corsa','Astra','Insignia','Mokka','Grandland','Frontera'],
+ 'Peugeot':['208','2008','308','3008','408','5008'],
+ 'Porsche':['718 Cayman','718 Boxster','911','Cayenne','Macan','Panamera','Taycan'],
+ 'Renault':['Clio','Captur','Megane','Austral','Arkana','Espace','Rafale','Scenic'],
+ 'SEAT':['Ibiza','Leon','Arona','Ateca','Tarraco'],
+ 'Škoda':['Fabia','Scala','Octavia','Superb','Kamiq','Karoq','Kodiaq','Enyaq'],
+ 'Tesla':['Model 3','Model S','Model X','Model Y'],
+ 'Toyota':['Aygo X','Yaris','Corolla','C-HR','RAV4','Camry','bZ4X','GR86','GR Yaris','Supra'],
+ 'Volkswagen':['Polo','Golf','T-Roc','T-Cross','Tiguan','Passat','Arteon','Touareg','ID.3','ID.4','ID.5','ID.7'],
+ 'Volvo':['EX30','EX40','EX90','S60','S90','V60','V90','XC40','XC60','XC90']
+};
+const makeSelect=document.getElementById('make'),modelSelect=document.getElementById('model');
+Object.keys(vehicleCatalog).sort((a,b)=>a.localeCompare(b,'nl')).forEach(make=>makeSelect.add(new Option(make,make)));
+for(let y=new Date().getFullYear();y>=1990;y--)document.getElementById('year').add(new Option(y,y));
+function fillModels(){modelSelect.replaceChildren(new Option('Selecteer model',''));(vehicleCatalog[makeSelect.value]||[]).forEach(model=>modelSelect.add(new Option(model,model)));update();}
+makeSelect.addEventListener('change',fillModels);modelSelect.addEventListener('change',update);
+['generation','year','trim'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+fillModels();
 const hexRgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
 function applyMaterial(){
  if(!viewer.model)return;
@@ -72,14 +119,15 @@ document.querySelectorAll('#finish .pill').forEach(button=>button.addEventListen
  document.querySelectorAll('#finish .pill').forEach(x=>x.classList.remove('active'));
  button.classList.add('active');state.finish=button.textContent;applyMaterial();update();
 }));
-['ppf','tint','kit','wheels','vehicle'].forEach(id=>document.getElementById(id).addEventListener('change',update));
+['ppf','tint','kit','wheels'].forEach(id=>document.getElementById(id).addEventListener('change',update));
 function update(){
  const extras=[];
  if(document.getElementById('ppf').checked)extras.push('PPF');
  if(document.getElementById('tint').checked)extras.push('Ramen blinderen');
  if(document.getElementById('kit').selectedIndex)extras.push(document.getElementById('kit').selectedOptions[0].text);
  if(document.getElementById('wheels').selectedIndex)extras.push(document.getElementById('wheels').selectedOptions[0].text);
- document.getElementById('summary').textContent='Stationwagon concept · '+state.color+' · '+state.finish;
+ const car=[makeSelect.value,modelSelect.value,document.getElementById('generation').value,document.getElementById('year').value,document.getElementById('trim').value].filter(Boolean).join(' ');
+ document.getElementById('summary').textContent=(car||'Selecteer jouw auto')+' · '+state.color+' · '+state.finish;
  document.getElementById('extras').textContent=extras.length?extras.join(' · '):'Nog geen extra opties geselecteerd';
 }
 document.getElementById('quote').addEventListener('click',()=>{
