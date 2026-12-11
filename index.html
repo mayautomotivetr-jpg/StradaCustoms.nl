@@ -682,6 +682,12 @@
               <option value="Op locatie (mobiel)">Op locatie (mobiel)</option>
             </select>
           </div>
+        <div>
+          <label for="klantEmail" class="block text-[11px] sm:text-xs uppercase tracking-wider text-zinc-300 font-semibold mb-2">E-mailadres *</label>
+          <input type="email" id="klantEmail" required placeholder="naam@voorbeeld.nl"
+            class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/15 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-platinum" />
+        </div>
+
         </div>
 
         <div>
@@ -775,6 +781,7 @@
     function readForm() {
       return {
         naam: document.getElementById('naam').value.trim(),
+        email: document.getElementById('klantEmail').value.trim(),
         auto: document.getElementById('auto').value.trim(),
         dienst: document.getElementById('dienst').value,
         locatie: document.getElementById('locatie').value,
@@ -816,6 +823,7 @@
       const d = readForm();
       const text = `Hallo Strada Customs! Ik wil graag een offerte aanvragen.%0A%0A` +
         `Naam: ${encodeURIComponent(d.naam)}%0A` +
+        `E-mail: ${encodeURIComponent(d.email)}%0A` +
         `Auto: ${encodeURIComponent(d.auto)}%0A` +
         `Dienst: ${encodeURIComponent(d.dienst)}%0A` +
         `Locatie: ${encodeURIComponent(d.locatie)}%0A` +
@@ -825,8 +833,8 @@
 
     document.getElementById('mailActionBtn').addEventListener('click', async () => {
       const d = readForm();
-      if (!d.naam || !d.auto) {
-        alert('Vul eerst je naam en merk/model van de auto in.');
+      if (!d.naam || !d.email || !d.auto) {
+        alert('Vul je naam, e-mailadres en merk/model van de auto in.');
         return;
       }
       const button = document.getElementById('mailActionBtn');
