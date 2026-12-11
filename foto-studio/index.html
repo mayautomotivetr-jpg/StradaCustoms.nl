@@ -170,26 +170,32 @@ $('sendEmailQuote').addEventListener('click',async()=>{
  const originalText=button.textContent;
  const customerEmail=$('customerEmail').value.trim();
  if(!customerEmail||!$('customerEmail').checkValidity()){
-  alert('Vul eerst een geldig e-mailadres in voor de ontvangstbevestiging.');
+  alert('Vul eerst een geldig e-mailadres in.');
   $('customerEmail').focus();return;
  }
  button.disabled=true;button.textContent='Bezig met versturen…';
  try{
   const car=[make.value,model.value,year.value].join(' ').trim();
-  await submitStradaForm({
-   _subject:'Nieuwe configuratie-offerte Strada Customs - '+car,
-   _template:'table',
-   _replyto:customerEmail,
-   _autoresponse:'Bedankt voor je offerteaanvraag bij Strada Customs! We hebben je configuratie goed ontvangen. We bekijken je wensen en nemen zo snel mogelijk persoonlijk contact met je op met een prijsopgave.\n\nMet vriendelijke groet,\nStrada Customs',
-   Aanvraag:'Offerteaanvraag via de 3D-autoconfigurator',
-   email:customerEmail,
-   Auto:car,
-   Kenteken:$('plate').value.trim()||'Niet opgegeven',
-   Geselecteerde_diensten:selectedServices.join(', '),
-   Configuratie:quoteLines().join('\n')
+  const response=await fetch('https://formsubmit.co/ajax/info@stradacustoms.nl',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({
+    _subject:'Nieuwe configuratie-offerte Strada Customs - '+car,
+    _template:'table',
+    _replyto:customerEmail,
+    Aanvraag:'Offerteaanvraag via de 3D-autoconfigurator',
+    Auto:car,
+    Kenteken:$('plate').value.trim()||'Niet opgegeven',
+    Geselecteerde_diensten:selectedServices.join(', '),
+    'E-mailadres klant':customerEmail,
+    Configuratie:quoteLines().join('\n')
+   })
   });
-  alert('Bedankt! Je configuratie is verstuurd. Je ontvangt een ontvangstbevestiging per e-mail.');
+  const result=await response.json();
+  if(!response.ok||!(result.success===true||result.success==='true'))throw new Error(result.message||'Versturen mislukt');
+  alert('Bedankt! Je configuratie-aanvraag is verstuurd naar Strada Customs.');
  }catch(error){
+  console.error('Strada Customs mail error:',error);
   alert('Versturen is niet gelukt. Probeer het opnieuw of stuur je aanvraag via WhatsApp.');
  }finally{button.disabled=false;button.textContent=originalText;}
 });
