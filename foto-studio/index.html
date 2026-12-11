@@ -154,50 +154,29 @@ function renderSummary(){const car=[make.value,model.value,year.value].join(' ')
 function quoteLines(){const car=[make.value,model.value,year.value].join(' ');const plate=$('plate').value.trim();const lines=['Hallo Strada Customs! Ik wil graag een offerte aanvragen.','Auto: '+car,(plate?'Kenteken: '+plate:''),'Diensten: '+selectedServices.join(', '),...selectedServices.map(s=>s+': '+(s==='PPF'?(getPpfNames().join(', ')||'Nog geen delen geselecteerd'):(config[s]||'Nog te kiezen')))];if(selectedServices.includes('PPF'))lines.push('PPF-onderdelen: '+(getPpfNames().join(', ')||'Nog niet geselecteerd'));return lines.filter(Boolean);}
 function downloadPpfImage(){let source=$('configPanel').querySelector('.ppf-diagram svg');if(!source&&selectedServices.includes('PPF')){const previous=activeService;activeService='PPF';renderPanel();source=$('configPanel').querySelector('.ppf-diagram svg');activeService=previous;renderTabs();}if(!source){alert('Open eerst de PPF-selectie om de afbeelding te maken.');return;}const svg=source.cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','1080');svg.setAttribute('height','1500');svg.setAttribute('viewBox','0 0 360 500');svg.querySelectorAll('.ppf-part').forEach(el=>{const active=(config.PPFParts||[]).includes(el.dataset.ppfPart);el.setAttribute('fill',active?'#c8b18b':'#303740');el.setAttribute('stroke',active?'#f2e6d3':'#9ba1a8');el.setAttribute('stroke-width','2');});svg.querySelectorAll('text').forEach(el=>{el.setAttribute('fill','#f7f5f0');el.setAttribute('font-family','Arial,sans-serif');});const ns='http://www.w3.org/2000/svg';const bg=document.createElementNS(ns,'rect');bg.setAttribute('x','0');bg.setAttribute('y','0');bg.setAttribute('width','360');bg.setAttribute('height','500');bg.setAttribute('fill','#111419');svg.insertBefore(bg,svg.firstChild);const blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob);const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1500;const ctx=canvas.getContext('2d');ctx.fillStyle='#111419';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);ctx.fillStyle='#e6d9c4';ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.fillText('STRADA CUSTOMS · PPF OVERZICHT',540,58);ctx.fillStyle='#f7f5f0';ctx.font='24px Arial';ctx.fillText([make.value,model.value,year.value].filter(Boolean).join(' '),540,105);ctx.fillStyle='#c8b18b';ctx.font='bold 23px Arial';ctx.fillText('Geselecteerde onderdelen',540,1400);ctx.fillStyle='#f7f5f0';ctx.font='20px Arial';const names=getPpfNames();ctx.fillText(names.length?names.join(' · '):'Geen onderdelen geselecteerd',540,1440);canvas.toBlob(png=>{if(!png){alert('De PPF-afbeelding kon niet worden gemaakt.');return;}const a=document.createElement('a');const pngUrl=URL.createObjectURL(png);a.href=pngUrl;a.download='strada-ppf-overzicht.png';a.click();setTimeout(()=>URL.revokeObjectURL(pngUrl),1500);URL.revokeObjectURL(url);},'image/png');};img.onerror=()=>{URL.revokeObjectURL(url);alert('De PPF-afbeelding kon niet worden gemaakt.');};img.src=url;}
 $('sendQuote').addEventListener('click',()=>{const msg=quoteLines();window.open('https://wa.me/31643895601?text='+encodeURIComponent(msg.join('\n')),'_blank','noopener');});
-async function submitStradaForm(fields) {
- const response=await fetch('https://formsubmit.co/ajax/info@stradacustoms.nl',{
-  method:'POST',
-  headers:{'Content-Type':'application/json','Accept':'application/json'},
-  body:JSON.stringify(fields)
- });
- if(!response.ok)throw new Error('Mailservice reageert niet.');
- const result=await response.json();
- if(result.success!=='true'&&result.success!==true)throw new Error(result.message||'Verzenden is niet gelukt.');
- return result;
-}
-$('sendEmailQuote').addEventListener('click',async()=>{
- const button=$('sendEmailQuote');
- const originalText=button.textContent;
+$('sendEmailQuote').addEventListener('click',()=>{
  const customerEmail=$('customerEmail').value.trim();
  if(!customerEmail||!$('customerEmail').checkValidity()){
   alert('Vul eerst een geldig e-mailadres in.');
   $('customerEmail').focus();return;
  }
- button.disabled=true;button.textContent='Bezig met versturen…';
- try{
-  const car=[make.value,model.value,year.value].join(' ').trim();
-  const response=await fetch('https://formsubmit.co/ajax/info@stradacustoms.nl',{
-   method:'POST',
-   headers:{'Content-Type':'application/json','Accept':'application/json'},
-   body:JSON.stringify({
-    _subject:'Nieuwe configuratie-offerte Strada Customs - '+car,
-    _template:'table',
-    _replyto:customerEmail,
-    Aanvraag:'Offerteaanvraag via de 3D-autoconfigurator',
-    Auto:car,
-    Kenteken:$('plate').value.trim()||'Niet opgegeven',
-    Geselecteerde_diensten:selectedServices.join(', '),
-    'E-mailadres klant':customerEmail,
-    Configuratie:quoteLines().join('\n')
-   })
-  });
-  const result=await response.json();
-  if(!response.ok||!(result.success===true||result.success==='true'))throw new Error(result.message||'Versturen mislukt');
-  alert('Bedankt! Je configuratie-aanvraag is verstuurd naar Strada Customs.');
- }catch(error){
-  console.error('Strada Customs mail error:',error);
-  alert('Versturen is niet gelukt. Probeer het opnieuw of stuur je aanvraag via WhatsApp.');
- }finally{button.disabled=false;button.textContent=originalText;}
+ const car=[make.value,model.value,year.value].join(' ').trim();
+ const subject='Offerteaanvraag Strada Customs - '+car;
+ const body=[
+  'Hallo Strada Customs,',
+  '',
+  'Ik wil graag een offerte aanvragen via de configurator.',
+  '',
+  'E-mailadres: '+customerEmail,
+  'Auto: '+car,
+  'Kenteken: '+($('plate').value.trim()||'Niet opgegeven'),
+  'Geselecteerde diensten: '+selectedServices.join(', '),
+  '',
+  ...quoteLines().slice(1),
+  '',
+  'Verzonden via StradaCustoms.nl'
+ ].join('\\n');
+ window.location.href='mailto:info@stradacustoms.nl?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
 setStep(1);
 </script></body></html>
