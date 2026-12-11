@@ -819,45 +819,30 @@
       window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank');
     });
 
-    document.getElementById('mailActionBtn').addEventListener('click', async () => {
+    document.getElementById('mailActionBtn').addEventListener('click', () => {
       const d = readForm();
       if (!d.naam || !d.auto || !d.email) {
         alert('Vul eerst je naam, e-mailadres en merk/model van de auto in.');
         return;
       }
-      const button = document.getElementById('mailActionBtn');
-      const originalText = button.textContent;
-      button.disabled = true;
-      button.textContent = 'Bezig met versturen…';
-      try {
-        const response = await fetch('https://formsubmit.co/ajax/info@stradacustoms.nl', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: 'Nieuwe offerteaanvraag Strada Customs - ' + d.auto,
-            _template: 'table',
-            _replyto: d.email,
-            Aanvraag: 'Offerteaanvraag via de homepage',
-            Naam: d.naam,
-            Auto: d.auto,
-            Dienst: d.dienst,
-            Locatie: d.locatie,
-            'E-mailadres klant': d.email,
-            Wensen: d.wensen || 'Niet opgegeven'
-          })
-        });
-        const result = await response.json();
-        if (!response.ok || !(result.success === true || result.success === 'true')) throw new Error(result.message || 'Versturen mislukt');
-        alert('Bedankt! Je offerteaanvraag is verstuurd naar Strada Customs.');
-        document.getElementById('offerteForm').reset();
-      } catch (error) {
-        console.error('Strada Customs mail error:', error);
-        alert('Versturen is niet gelukt. Probeer het opnieuw of neem contact op via WhatsApp.');
-      } finally {
-        button.disabled = false;
-        button.textContent = originalText;
-      }
-    });;
+      const subject = 'Offerteaanvraag Strada Customs - ' + d.auto;
+      const body = [
+        'Hallo Strada Customs,',
+        '',
+        'Ik wil graag een offerte aanvragen.',
+        '',
+        'Naam: ' + d.naam,
+        'E-mailadres: ' + d.email,
+        'Auto: ' + d.auto,
+        'Dienst: ' + d.dienst,
+        'Locatie: ' + d.locatie,
+        'Wensen: ' + (d.wensen || 'Niet opgegeven'),
+        '',
+        'Verzonden via StradaCustoms.nl'
+      ].join('\\n');
+      window.location.href = 'mailto:info@stradacustoms.nl?subject=' +
+        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
   </script>
 </body>
 </html>
