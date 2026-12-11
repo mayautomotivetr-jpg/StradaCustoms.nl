@@ -45,6 +45,7 @@
 <section class="panel wizard hidden" id="step3">
 <div class="wizard-head"><div><div class="step-kicker">Stap 3 van 3</div><h2>Maak jouw configuratie compleet.</h2><p class="sub">Kies per geselecteerde dienst de gewenste kleur, uitvoering of onderdelen.</p></div></div>
 <div class="step3-layout"><div class="category-tabs" id="categoryTabs"></div><div class="config-panel" id="configPanel" aria-live="polite"></div></div>
+<div class="fields" style="margin-top:22px"><div class="field-wrap"><label for="customerEmail">E-mailadres voor ontvangstbevestiging</label><input class="field" id="customerEmail" type="email" placeholder="naam@voorbeeld.nl" autocomplete="email" required></div></div>
 <div class="summary"><div><strong id="summaryTitle">Jouw project</strong><p id="summaryText"></p></div><span class="step-kicker">STRADA CUSTOMS</span></div>
 <div class="actions"><button class="btn secondary" data-back="2" type="button">← Vorige</button><div class="right"><button class="btn secondary" id="editVehicle" type="button">Auto wijzigen</button><button class="btn secondary" id="sendEmailQuote" type="button">E-mail offerte</button><button class="btn" id="sendQuote" type="button">WhatsApp offerte →</button></div></div>
 </section>
@@ -153,35 +154,48 @@ function renderSummary(){const car=[make.value,model.value,year.value].join(' ')
 function quoteLines(){const car=[make.value,model.value,year.value].join(' ');const plate=$('plate').value.trim();const lines=['Hallo Strada Customs! Ik wil graag een offerte aanvragen.','Auto: '+car,(plate?'Kenteken: '+plate:''),'Diensten: '+selectedServices.join(', '),...selectedServices.map(s=>s+': '+(s==='PPF'?(getPpfNames().join(', ')||'Nog geen delen geselecteerd'):(config[s]||'Nog te kiezen')))];if(selectedServices.includes('PPF'))lines.push('PPF-onderdelen: '+(getPpfNames().join(', ')||'Nog niet geselecteerd'));return lines.filter(Boolean);}
 function downloadPpfImage(){let source=$('configPanel').querySelector('.ppf-diagram svg');if(!source&&selectedServices.includes('PPF')){const previous=activeService;activeService='PPF';renderPanel();source=$('configPanel').querySelector('.ppf-diagram svg');activeService=previous;renderTabs();}if(!source){alert('Open eerst de PPF-selectie om de afbeelding te maken.');return;}const svg=source.cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width','1080');svg.setAttribute('height','1500');svg.setAttribute('viewBox','0 0 360 500');svg.querySelectorAll('.ppf-part').forEach(el=>{const active=(config.PPFParts||[]).includes(el.dataset.ppfPart);el.setAttribute('fill',active?'#c8b18b':'#303740');el.setAttribute('stroke',active?'#f2e6d3':'#9ba1a8');el.setAttribute('stroke-width','2');});svg.querySelectorAll('text').forEach(el=>{el.setAttribute('fill','#f7f5f0');el.setAttribute('font-family','Arial,sans-serif');});const ns='http://www.w3.org/2000/svg';const bg=document.createElementNS(ns,'rect');bg.setAttribute('x','0');bg.setAttribute('y','0');bg.setAttribute('width','360');bg.setAttribute('height','500');bg.setAttribute('fill','#111419');svg.insertBefore(bg,svg.firstChild);const blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob);const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1500;const ctx=canvas.getContext('2d');ctx.fillStyle='#111419';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);ctx.fillStyle='#e6d9c4';ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.fillText('STRADA CUSTOMS · PPF OVERZICHT',540,58);ctx.fillStyle='#f7f5f0';ctx.font='24px Arial';ctx.fillText([make.value,model.value,year.value].filter(Boolean).join(' '),540,105);ctx.fillStyle='#c8b18b';ctx.font='bold 23px Arial';ctx.fillText('Geselecteerde onderdelen',540,1400);ctx.fillStyle='#f7f5f0';ctx.font='20px Arial';const names=getPpfNames();ctx.fillText(names.length?names.join(' · '):'Geen onderdelen geselecteerd',540,1440);canvas.toBlob(png=>{if(!png){alert('De PPF-afbeelding kon niet worden gemaakt.');return;}const a=document.createElement('a');const pngUrl=URL.createObjectURL(png);a.href=pngUrl;a.download='strada-ppf-overzicht.png';a.click();setTimeout(()=>URL.revokeObjectURL(pngUrl),1500);URL.revokeObjectURL(url);},'image/png');};img.onerror=()=>{URL.revokeObjectURL(url);alert('De PPF-afbeelding kon niet worden gemaakt.');};img.src=url;}
 $('sendQuote').addEventListener('click',()=>{const msg=quoteLines();window.open('https://wa.me/31643895601?text='+encodeURIComponent(msg.join('\n')),'_blank','noopener');});
+function submitStradaForm(fields) {
+ return new Promise((resolve,reject)=>{
+  const frame=document.createElement('iframe');
+  const frameName='stradaConfiguratorSubmitFrame';
+  frame.name=frameName;frame.style.display='none';
+  const form=document.createElement('form');
+  form.method='POST';form.action='https://formsubmit.co/info@stradacustoms.nl';form.target=frameName;form.style.display='none';
+  Object.entries(fields).forEach(([name,value])=>{const input=document.createElement('input');input.type='hidden';input.name=name;input.value=String(value??'');form.appendChild(input);});
+  let submitted=false;
+  const timer=setTimeout(()=>{cleanup();reject(new Error('Mailservice reageert niet.'));},20000);
+  function cleanup(){clearTimeout(timer);form.remove();frame.remove();}
+  frame.onload=()=>{if(!submitted){submitted=true;form.submit();}else{cleanup();resolve();}};
+  document.body.append(frame,form);
+ });
+}
 $('sendEmailQuote').addEventListener('click',async()=>{
  const button=$('sendEmailQuote');
  const originalText=button.textContent;
- button.disabled=true;
- button.textContent='Bezig met versturen…';
+ const customerEmail=$('customerEmail').value.trim();
+ if(!customerEmail||!$('customerEmail').checkValidity()){
+  alert('Vul eerst een geldig e-mailadres in voor de ontvangstbevestiging.');
+  $('customerEmail').focus();return;
+ }
+ button.disabled=true;button.textContent='Bezig met versturen…';
  try{
   const car=[make.value,model.value,year.value].join(' ').trim();
-  const response=await fetch('https://formsubmit.co/ajax/info@stradacustoms.nl',{
-   method:'POST',
-   headers:{'Content-Type':'application/json','Accept':'application/json'},
-   body:JSON.stringify({
-    _subject:'Nieuwe configuratie-offerte Strada Customs - '+car,
-    _template:'table',
-    Aanvraag:'Offerteaanvraag via de 3D-autoconfigurator',
-    Auto:car,
-    Kenteken:$('plate').value.trim()||'Niet opgegeven',
-    Geselecteerde_diensten:selectedServices.join(', '),
-    Configuratie:quoteLines().join('\\n')
-   })
+  await submitStradaForm({
+   _subject:'Nieuwe configuratie-offerte Strada Customs - '+car,
+   _template:'table',
+   _replyto:customerEmail,
+   _autoresponse:'Bedankt voor je offerteaanvraag bij Strada Customs! We hebben je configuratie goed ontvangen. We bekijken je wensen en nemen zo snel mogelijk persoonlijk contact met je op met een prijsopgave.\n\nMet vriendelijke groet,\nStrada Customs',
+   Aanvraag:'Offerteaanvraag via de 3D-autoconfigurator',
+   email:customerEmail,
+   Auto:car,
+   Kenteken:$('plate').value.trim()||'Niet opgegeven',
+   Geselecteerde_diensten:selectedServices.join(', '),
+   Configuratie:quoteLines().join('\n')
   });
-  const result=await response.json();
-  if(!response.ok||!(result.success===true||result.success==='true')) throw new Error('Versturen mislukt');
-  alert('Bedankt! Je configuratie-aanvraag is verstuurd naar Strada Customs.');
+  alert('Bedankt! Je configuratie is verstuurd. Je ontvangt een ontvangstbevestiging per e-mail.');
  }catch(error){
   alert('Versturen is niet gelukt. Probeer het opnieuw of stuur je aanvraag via WhatsApp.');
- }finally{
-  button.disabled=false;
-  button.textContent=originalText;
- }
+ }finally{button.disabled=false;button.textContent=originalText;}
 });
 setStep(1);
 </script></body></html>
