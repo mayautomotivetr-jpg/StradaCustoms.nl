@@ -61,8 +61,8 @@
   // Vul deze twee waarden in via Supabase: Project Settings > API.
   // Gebruik de Project URL en de anon/public (publishable) key.
   // Gebruik NOOIT de service_role/secret key in deze browserpagina.
-  const SUPABASE_URL = "VUL_HIER_JE_PROJECT_URL_IN";
-  const SUPABASE_ANON_KEY = "VUL_HIER_JE_ANON_PUBLISHABLE_KEY_IN";
+  const SUPABASE_URL = "https://ywmxaerggllrtfuymbly.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_TTUFnAc7FsSOxMRkvkKD0Q_WrqWSCH5";
   const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("VUL_HIER") && !SUPABASE_ANON_KEY.includes("VUL_HIER");
   const $ = id => document.getElementById(id);
   let db = null, customers = [];
