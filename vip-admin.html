@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
   <title>Strada Customs | VIP Beheer</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root{color-scheme:dark;--bg:#090909;--panel:#151515;--line:#30291c;--gold:#c9a45c;--muted:#aaa}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211b10 0,#090909 55%);color:#f5f1e8;font:15px Arial,sans-serif;min-height:100vh}
@@ -41,6 +41,12 @@
       <div class="panel"><div class="muted">BELONINGEN BESCHIKBAAR</div><div class="stat" id="rewardsReady">0</div></div>
     </div>
     <div class="panel">
+      <h2>QR-code scannen</h2>
+      <p class="muted">Scan de persoonlijke VIP-QR-code om direct de juiste spaarkaart te vinden.</p>
+      <div class="actions"><button id="startScanBtn" style="max-width:220px">Camera starten</button><button id="stopScanBtn" class="secondary" style="max-width:180px" disabled>Camera stoppen</button></div>
+      <div id="qrReader" style="width:100%;max-width:420px;margin:14px auto 0"></div><div id="scanMsg" aria-live="polite"></div>
+    </div>
+    <div class="panel">
       <h2>Nieuwe klant toevoegen</h2>
       <div class="grid">
         <div class="field"><label>Naam klant *</label><input id="newName" placeholder="Volledige naam"></div>
@@ -65,7 +71,7 @@
   const SUPABASE_ANON_KEY = "sb_publishable_TTUFnAc7FsSOxMRkvkKD0Q_WrqWSCH5";
   const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("VUL_HIER") && !SUPABASE_ANON_KEY.includes("VUL_HIER");
   const $ = id => document.getElementById(id);
-  let db = null, customers = [];
+  let db = null, customers = [], qrScanner = null, scanHandled = false;
   function message(target,text,isError=false){const el=$(target);el.textContent=text;el.className=isError?"notice error":"notice";}
   function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function showApp(user){$("loginPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");$("who").textContent=user.email||"Beheerder";$("configWarning").classList.add("hidden");loadCustomers();}
@@ -79,12 +85,33 @@
     const rows=customers.filter(c=>[c.name,c.plate,c.car_make_model,c.phone].some(v=>String(v||"").toLowerCase().includes(q)));
     $("customerList").innerHTML=rows.length?rows.map(c=>{
       const n=Number(c.stamp_count)||0;
-      return '<article class="customer"><div class="customer-top"><div><strong>'+esc(c.name)+'</strong><div class="muted">'+esc(c.car_make_model||"Auto niet ingevuld")+'</div><div class="plate">'+esc(c.plate)+'</div></div><div><strong>'+n+'/10 stempels</strong></div></div><div class="stamps">'+Array.from({length:10},(_,i)=>'<span class="stamp '+(i<n?'filled':'')+'">'+(i<n?'★':(i+1))+'</span>').join('')+'</div><div class="muted">'+esc(c.phone||"Geen telefoonnummer")+'</div><div class="notice" style="margin-top:12px"><strong>Persoonlijke VIP-link</strong><div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><input readonly style="flex:1;min-width:180px;padding:9px" value="'+esc(location.origin+'/vip-kaart.html?token='+c.vip_token)+'"><button class="secondary" style="width:auto" data-copy="'+esc(location.origin+'/vip-kaart.html?token='+c.vip_token)+'">Kopieer link</button></div><img alt="VIP QR-code" width="104" height="104" style="display:block;margin:10px auto 0;background:white;padding:5px;border-radius:6px" src="https://api.qrserver.com/v1/create-qr-code/?size=104x104&data='+encodeURIComponent(location.origin+'/vip-kaart.html?token='+c.vip_token)+'"></div><div class="actions" style="margin-top:12px"><button data-stamp="'+c.id+'" '+(n>=10?'disabled':'')+'>＋ Stempel</button><button class="secondary" data-redeem="'+c.id+'" '+(n<10?'disabled':'')+'>Beloning inwisselen</button></div></article>';
+      return '<article class="customer" id="customer-'+c.id+'"><div class="customer-top"><div><strong>'+esc(c.name)+'</strong><div class="muted">'+esc(c.car_make_model||"Auto niet ingevuld")+'</div><div class="plate">'+esc(c.plate)+'</div></div><div><strong>'+n+'/10 stempels</strong></div></div><div class="stamps">'+Array.from({length:10},(_,i)=>'<span class="stamp '+(i<n?'filled':'')+'">'+(i<n?'★':(i+1))+'</span>').join('')+'</div><div class="muted">'+esc(c.phone||"Geen telefoonnummer")+'</div><div class="notice" style="margin-top:12px"><strong>Persoonlijke VIP-link</strong><div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap"><input readonly style="flex:1;min-width:180px;padding:9px" value="'+esc(location.origin+'/vip-kaart.html?token='+c.vip_token)+'"><button class="secondary" style="width:auto" data-copy="'+esc(location.origin+'/vip-kaart.html?token='+c.vip_token)+'">Kopieer link</button></div><img alt="VIP QR-code" width="104" height="104" style="display:block;margin:10px auto 0;background:white;padding:5px;border-radius:6px" src="https://api.qrserver.com/v1/create-qr-code/?size=104x104&data='+encodeURIComponent(location.origin+'/vip-kaart.html?token='+c.vip_token)+'"></div><div class="actions" style="margin-top:12px"><button data-stamp="'+c.id+'" '+(n>=10?'disabled':'')+'>＋ Stempel</button><button class="secondary" data-redeem="'+c.id+'" '+(n<10?'disabled':'')+'>Beloning inwisselen</button></div></article>';
     }).join(""):'<div class="empty">Geen klanten gevonden.</div>';
     $("customerList").querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);message("appMsg","VIP-link gekopieerd. Je kunt deze nu via WhatsApp versturen.");}catch(e){message("appMsg","Kopiëren niet gelukt. Selecteer de link handmatig.",true);}}));
     $("customerList").querySelectorAll("[data-stamp]").forEach(b=>b.addEventListener("click",()=>addStamp(b.dataset.stamp)));
     $("customerList").querySelectorAll("[data-redeem]").forEach(b=>b.addEventListener("click",()=>redeem(b.dataset.redeem)));
   }
+  async function startScanner(){
+    if(!window.Html5Qrcode){message("scanMsg","QR-scanner laden mislukt. Vernieuw de pagina en probeer opnieuw.",true);return;}
+    if(!qrScanner) qrScanner = new Html5Qrcode("qrReader");
+    scanHandled = false; $("startScanBtn").disabled = true;
+    try{
+      await qrScanner.start({facingMode:"environment"},{fps:10,qrbox:{width:240,height:240}},async decodedText=>{
+        if(scanHandled)return;
+        const match = decodedText.match(/[?&]token=([0-9a-f-]{36})/i) || decodedText.match(/^([0-9a-f-]{36})$/i);
+        if(!match){message("scanMsg","Dit is geen geldige Strada Customs VIP-QR-code.",true);return;}
+        scanHandled = true; const token = match[1];
+        const customer = customers.find(c=>String(c.vip_token).toLowerCase()===token.toLowerCase());
+        await stopScanner();
+        if(!customer){message("scanMsg","Geen klant gevonden in het VIP-systeem.",true);return;}
+        $("search").value = customer.plate; renderCustomers();
+        message("scanMsg","Klant gevonden: "+customer.name+" ("+customer.plate+"). Spaarkaart staat hieronder klaar.");
+        const card = $("customer-"+customer.id); if(card) card.scrollIntoView({behavior:"smooth",block:"center"});
+      });
+      $("stopScanBtn").disabled = false; message("scanMsg","Camera actief. Richt de camera op de VIP-QR-code.");
+    }catch(e){$("startScanBtn").disabled=false;message("scanMsg","Camera kon niet starten: "+(e.message||e)+". Controleer cameratoestemming en gebruik HTTPS.",true);}
+  }
+  async function stopScanner(){if(qrScanner && qrScanner.isScanning){try{await qrScanner.stop();}catch(e){}} $("startScanBtn").disabled=false; $("stopScanBtn").disabled=true;}
   async function addStamp(id){
     const {data,error}=await db.rpc("add_stamp",{p_customer_id:id});
     if(error){message("appMsg",error.message,true);return;}message("appMsg","Stempel toegevoegd. Nieuwe stand: "+data+"/10.");await loadCustomers();
@@ -109,6 +136,8 @@
       ["newName","newPhone","newPlate","newCar"].forEach(id=>$(id).value="");message("appMsg","Klant succesvol toegevoegd.");await loadCustomers();
     });
     $("search").addEventListener("input",renderCustomers);
+    $("startScanBtn").addEventListener("click",startScanner);
+    $("stopScanBtn").addEventListener("click",stopScanner);
   }
   init();
 </script>
