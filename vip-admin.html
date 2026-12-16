@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>Strada Customs | VIP Beheer</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#090909;--panel:#151515;--line:#30291c;--gold:#c9a45c;--muted:#aaa}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211b10 0,#090909 55%);color:#f5f1e8;font:15px Arial,sans-serif;min-height:100vh}
+    .wrap{max-width:1100px;margin:auto;padding:28px 18px 60px}.brand{text-align:center;letter-spacing:5px;color:var(--gold);font-size:13px}.brand b{display:block;font: bold 30px Georgia,serif;letter-spacing:4px;color:#f5f1e8;margin:8px 0}
+    h1{font:26px Georgia,serif;text-align:center;margin:25px 0 6px}.sub{text-align:center;color:var(--muted);margin:0 0 25px}
+    .panel{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 12px 35px #0008}
+    .hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    input,button{font:inherit;border-radius:9px;padding:13px;border:1px solid #49402f;background:#0b0b0b;color:#fff;width:100%}
+    input:focus{outline:1px solid var(--gold)}button{background:var(--gold);color:#100e09;border:0;font-weight:bold;cursor:pointer}button.secondary{background:#28231a;color:#f5e8ca;border:1px solid #6c5730}button.danger{background:#39221d;color:#ffd9c9;border:1px solid #754536}
+    label{display:block;color:#d7c49c;font-size:12px;margin:0 0 6px}.field{margin-bottom:12px}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .toolbar input{max-width:420px}.stat{color:var(--gold);font:24px Georgia,serif}.muted{color:var(--muted)}.customer{border:1px solid #393126;border-radius:12px;padding:15px;margin-top:12px;background:#101010}
+    .customer-top{display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap}.plate{display:inline-block;border:1px solid var(--gold);border-radius:5px;padding:5px 9px;color:#f1d89f;font-weight:bold;letter-spacing:1px}
+    .stamps{display:flex;gap:5px;flex-wrap:wrap;margin:13px 0}.stamp{width:24px;height:24px;border:1px solid #76613a;border-radius:50%;display:grid;place-items:center;color:#8f7a51;font-size:11px}.stamp.filled{background:var(--gold);color:#15110a}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{width:auto;flex:1;min-width:120px;padding:10px}.notice{padding:12px;border-radius:9px;background:#242015;color:#f1d89f;margin:12px 0}.error{background:#351b19;color:#ffd0c7}.empty{text-align:center;color:var(--muted);padding:25px}
+    @media(max-width:520px){.wrap{padding:20px 12px}.panel{padding:15px}.brand b{font-size:25px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">EXCLUSIVE CUSTOMER EXPERIENCE<b>STRADA CUSTOMS</b>VIP CLUB</div>
+  <h1>Beheerportaal</h1><p class="sub">Klanten • Kentekens • Spaarkaarten • Beloningen</p>
+  <div id="configWarning" class="notice">Configuratie ontbreekt nog. Vul eerst de Supabase project-URL en anon/publishable key in deze pagina in.</div>
+  <section id="loginPanel" class="panel">
+    <h2>Beheerder login</h2>
+    <div class="field"><label>E-mailadres</label><input id="email" type="email" autocomplete="username" placeholder="Jouw e-mailadres"></div>
+    <div class="field"><label>Wachtwoord</label><input id="password" type="password" autocomplete="current-password" placeholder="Wachtwoord"></div>
+    <button id="loginBtn">Inloggen</button><div id="loginMsg" aria-live="polite"></div>
+  </section>
+  <section id="appPanel" class="hidden">
+    <div class="panel toolbar"><div><div class="muted">INGELOGD ALS</div><strong id="who"></strong></div><button class="secondary" id="logoutBtn" style="width:auto">Uitloggen</button></div>
+    <div class="grid">
+      <div class="panel"><div class="muted">TOTAAL KLANTEN</div><div class="stat" id="totalCustomers">0</div></div>
+      <div class="panel"><div class="muted">BELONINGEN BESCHIKBAAR</div><div class="stat" id="rewardsReady">0</div></div>
+    </div>
+    <div class="panel">
+      <h2>Nieuwe klant toevoegen</h2>
+      <div class="grid">
+        <div class="field"><label>Naam klant *</label><input id="newName" placeholder="Volledige naam"></div>
+        <div class="field"><label>Telefoon</label><input id="newPhone" type="tel" placeholder="Telefoonnummer"></div>
+        <div class="field"><label>Kenteken *</label><input id="newPlate" placeholder="Bijv. 12-ABC-3"></div>
+        <div class="field"><label>Auto merk en model</label><input id="newCar" placeholder="Bijv. BMW M4"></div>
+      </div>
+      <button id="addCustomerBtn">Klant opslaan</button>
+    </div>
+    <div class="panel">
+      <div class="toolbar"><h2>Klantenbeheer</h2><input id="search" placeholder="Zoek naam, kenteken of auto..."></div>
+      <div id="customerList"><div class="empty">Klanten worden geladen...</div></div>
+    </div>
+    <div id="appMsg" aria-live="polite"></div>
+  </section>
+</div>
+<script>
+  // Vul deze twee waarden in via Supabase: Project Settings > API.
+  // Gebruik de Project URL en de anon/public (publishable) key.
+  // Gebruik NOOIT de service_role/secret key in deze browserpagina.
+  const SUPABASE_URL = "VUL_HIER_JE_PROJECT_URL_IN";
+  const SUPABASE_ANON_KEY = "VUL_HIER_JE_ANON_PUBLISHABLE_KEY_IN";
+  const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("VUL_HIER") && !SUPABASE_ANON_KEY.includes("VUL_HIER");
+  const $ = id => document.getElementById(id);
+  let db = null, customers = [];
+  function message(target,text,isError=false){const el=$(target);el.textContent=text;el.className=isError?"notice error":"notice";}
+  function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function showApp(user){$("loginPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");$("who").textContent=user.email||"Beheerder";$("configWarning").classList.add("hidden");loadCustomers();}
+  async function loadCustomers(){
+    const {data,error}=await db.from("customers").select("id,name,phone,plate,car_make_model,stamp_count,created_at").order("created_at",{ascending:false});
+    if(error){message("appMsg","Laden mislukt: "+error.message,true);return;}
+    customers=data||[];$("totalCustomers").textContent=customers.length;$("rewardsReady").textContent=customers.filter(c=>c.stamp_count===10).length;renderCustomers();
+  }
+  function renderCustomers(){
+    const q=$("search").value.trim().toLowerCase();
+    const rows=customers.filter(c=>[c.name,c.plate,c.car_make_model,c.phone].some(v=>String(v||"").toLowerCase().includes(q)));
+    $("customerList").innerHTML=rows.length?rows.map(c=>{
+      const n=Number(c.stamp_count)||0;
+      return '<article class="customer"><div class="customer-top"><div><strong>'+esc(c.name)+'</strong><div class="muted">'+esc(c.car_make_model||"Auto niet ingevuld")+'</div><div class="plate">'+esc(c.plate)+'</div></div><div><strong>'+n+'/10 stempels</strong></div></div><div class="stamps">'+Array.from({length:10},(_,i)=>'<span class="stamp '+(i<n?'filled':'')+'">'+(i<n?'★':(i+1))+'</span>').join('')+'</div><div class="muted">'+esc(c.phone||"Geen telefoonnummer")+'</div><div class="actions" style="margin-top:12px"><button data-stamp="'+c.id+'" '+(n>=10?'disabled':'')+'>＋ Stempel</button><button class="secondary" data-redeem="'+c.id+'" '+(n<10?'disabled':'')+'>Beloning inwisselen</button></div></article>';
+    }).join(""):'<div class="empty">Geen klanten gevonden.</div>';
+    $("customerList").querySelectorAll("[data-stamp]").forEach(b=>b.addEventListener("click",()=>addStamp(b.dataset.stamp)));
+    $("customerList").querySelectorAll("[data-redeem]").forEach(b=>b.addEventListener("click",()=>redeem(b.dataset.redeem)));
+  }
+  async function addStamp(id){
+    const {data,error}=await db.rpc("add_stamp",{p_customer_id:id});
+    if(error){message("appMsg",error.message,true);return;}message("appMsg","Stempel toegevoegd. Nieuwe stand: "+data+"/10.");await loadCustomers();
+  }
+  async function redeem(id){
+    if(!confirm("Gratis wasbeurt binnen en buiten inwisselen?"))return;
+    const {data,error}=await db.rpc("redeem_reward",{p_customer_id:id});
+    if(error){message("appMsg",error.message,true);return;}message("appMsg",data);await loadCustomers();
+  }
+  async function init(){
+    if(!configured){$("configWarning").classList.remove("hidden");$("loginBtn").disabled=true;return;}
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    const {data}=await db.auth.getSession();if(data.session)showApp(data.session.user);
+    db.auth.onAuthStateChange((_event,session)=>{if(session)showApp(session.user);else{$("appPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");}});
+    $("loginBtn").addEventListener("click",async()=>{const {error}=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});message("loginMsg",error?error.message:"Inloggen gelukt.",!!error);});
+    $("logoutBtn").addEventListener("click",()=>db.auth.signOut());
+    $("addCustomerBtn").addEventListener("click",async()=>{
+      const name=$("newName").value.trim(),plate=$("newPlate").value.trim().toUpperCase().replace(/\s+/g,"");
+      if(!name||!plate){message("appMsg","Vul naam en kenteken in.",true);return;}
+      const {error}=await db.from("customers").insert({name,plate,phone:$("newPhone").value.trim()||null,car_make_model:$("newCar").value.trim()||null});
+      if(error){message("appMsg","Klant opslaan mislukt: "+error.message,true);return;}
+      ["newName","newPhone","newPlate","newCar"].forEach(id=>$(id).value="");message("appMsg","Klant succesvol toegevoegd.");await loadCustomers();
+    });
+    $("search").addEventListener("input",renderCustomers);
+  }
+  init();
+</script>
+</body></html>
